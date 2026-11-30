@@ -24,7 +24,7 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
     {projects.map((p, i) => (
       <article id={p.slug} class:list={['project', { 'project--flip': i % 2 === 1 }]} aria-labelledby={`${p.slug}-title`}>
         <div class="project__media reveal">
-          <Browser src={p.cover} alt={p.coverAlt} url={p.liveUrl} sizes="(max-width: 960px) 92vw, 56vw" eager={i === 0} />
+          <Browser src={p.cover} alt={p.coverAlt} url={p.liveUrl} sizes="(max-width: 960px) 92vw, 56vw" eager={i === 0} morph={`shot-${p.slug}`} />
           <Phone class="project__phone" src={p.coverMobile} alt={p.mobileAlt} sizes="(max-width: 960px) 28vw, 13vw" />
         </div>
 
@@ -144,6 +144,21 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
   .project--flip .project__media :global(.project__phone) {
     right: auto;
     left: -3%;
+  }
+  /* Depth: the phone travels faster than the browser behind it while the project scrolls past.
+     Transform-only, scroll-driven (no JS). Off for reduced motion; static where unsupported. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .project__media :global(.project__phone) {
+        animation: phone-depth linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes phone-depth {
+    from { transform: translateY(56px); }
+    to { transform: translateY(-56px); }
   }
   .project__body {
     display: grid;

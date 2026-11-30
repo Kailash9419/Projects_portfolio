@@ -3,7 +3,7 @@
 interface Props { name: 'whatsapp' | 'arrow' | 'arrow-left' | 'mail' | 'external' | 'pause' | 'play' | 'phone' | 'pin' | 'instagram' | 'menu' }
 const { name } = Astro.props;
 ---
-<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<svg data-icon={name} viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   {name === 'whatsapp' && (
     <>
       <path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z" />

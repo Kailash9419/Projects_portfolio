@@ -27,9 +27,23 @@ the v3 block describe v2 and are kept for history only.
 Home has a dark strip after "What we build": **"Super fast, even on slow internet."** It states that
 everything DevLabs builds opens in seconds, reloads instantly and keeps working on weak mobile
 signals, and that four things come first on every project: **Performance, Accessibility, Best practices, SEO**.
-Each has a Lighthouse-style ring (fills and counts up on scroll, CSS only) and a plain-English line.
+Each has a Lighthouse-style ring and a plain-English line. **The rings and numbers are static** (owner
+decision 2026-12-01): a scroll-linked count-up showed misleading in-between numbers.
 The numbers are this site's real Lighthouse scores, stated as proof under the strip. The footer repeats
 them subtly on every page. If the site changes, re-measure and update `home.quality.scores`.
+
+### Design upgrades (2026-12-01): zero performance cost, Lighthouse re-run after each
+| # | Upgrade | How | Result after adding |
+|---|---|---|---|
+| 1 | Page morphs: project screenshots glide from Home to Work; header stays still | Native View Transitions (`view-transition-name`) | 99/100/100/100 |
+| 2 | Tilted services ribbon under the hero | CSS animation, decorative (`aria-hidden`) | 99/100/100/100 |
+| 3 | "How it works" progress line fills 1 → 2 → 3 on scroll | One shared CSS view timeline | 99/100/100/100 |
+| 4 | Full-width "devlabs." footer wordmark | Pure type, sized to the content width | 99–100/100/100/100 |
+| 5 | Work page depth: phones move faster than browsers | CSS scroll-driven `transform` | 99/100/100/100 |
+| 6 | Hero headline words rise in sequence | CSS, 0.6 s per word, 60 ms apart; LCP unchanged (1.8 s) | 99/100/100/100 |
+| 7 | Micro-interactions: arrows travel, primary buttons glow, footer links draw underlines | CSS transitions | 99–100/100/100/100 |
+| 8 | Paper grain on the cream background | ~400-byte inline SVG noise, no request | 99–100/100/100/100 |
+All motion is off for reduced motion; where a feature is unsupported the page simply stays still.
 
 ### Page content
 - **Home:** hero (+3 stats) → What we build (3 cards) → Speed & quality strip (4 rings) → Recent work (3 live projects) → How it works (3 steps) → CTA band.

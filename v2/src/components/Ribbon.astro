@@ -1,0 +1,61 @@
+---
+/**
+ * Scrolling services ribbon. Decorative (aria-hidden): the same information is in "What we build".
+ * Pure CSS: the list is rendered twice and slides by exactly one copy for a seamless loop.
+ * Pauses on hover; static under reduced motion.
+ */
+import { home } from '../content/site';
+const items = home.ribbon;
+---
+<div class="ribbon on-ink" aria-hidden="true">
+  <div class="ribbon__track">
+    {[0, 1].map(() => (
+      <ul class="ribbon__list" role="list">
+        {items.map((t) => <li>{t}</li>)}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ribbon {
+    margin: clamp(1.5rem, 3vw, 2.5rem) -2vw 0;
+    padding-block: 0.95rem;
+    transform: rotate(-1.2deg);
+    overflow: hidden;
+    user-select: none;
+  }
+  .ribbon__track {
+    display: flex;
+    width: max-content;
+    animation: ribbon 38s linear infinite;
+  }
+  .ribbon:hover .ribbon__track {
+    animation-play-state: paused;
+  }
+  .ribbon__list {
+    display: flex;
+    flex: none;
+  }
+  .ribbon__list li {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding-right: 1.6rem;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .ribbon__list li::after {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @keyframes ribbon {
+    to { transform: translateX(-50%); }
+  }
+</style>

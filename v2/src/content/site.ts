@@ -35,6 +35,8 @@ export const home = {
       { value: '100%', label: 'yours to own' },
     ],
   },
+  // Decorative scrolling band under the hero (the same info is in "What we build").
+  ribbon: ['Websites', 'Online stores', 'Booking systems', 'Dashboards', 'WhatsApp automation', 'Fast on 3G', 'Made in Haldwani'],
   services: {
     label: 'What we build',
     title: 'Everything you need to sell online.',

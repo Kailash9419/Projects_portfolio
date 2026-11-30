@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import Phone from '../components/Phone.astro';
 import Browser from '../components/Browser.astro';
 import Scores from '../components/Scores.astro';
+import Ribbon from '../components/Ribbon.astro';
 import { projects, featuredProjects } from '../content/projects';
 import { contact, defaultMessage, home } from '../content/site';
 import { whatsappLink } from '../lib/whatsapp';
@@ -14,6 +15,8 @@ const wa = whatsappLink(contact.phoneE164, defaultMessage);
 const colA = [projects[0]!, projects[1]!, projects[2]!, projects[3]!];
 const colB = [projects[2]!, projects[3]!, projects[0]!, projects[1]!];
 const [lead, ...rest] = featuredProjects;
+// Hero headline words, animated one after another (the last word carries the highlight).
+const heroWords = [...hero.title[0].split(' '), 'you'];
 ---
 <Layout title={home.meta.title} description={home.meta.description}>
   <!-- ============ HERO ============ -->
@@ -22,7 +25,7 @@ const [lead, ...rest] = featuredProjects;
       <div class="hero__copy">
         <p class="label">{hero.eyebrow}</p>
         <h1 id="hero-title" class="hero__title">
-          {hero.title[0]} you <em class="hl">customers<svg class="hl__swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 70 6, 170 4, 296 12" /></svg></em>.
+          {heroWords.map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{' '}</>)}<span class="w" style={`--i:${heroWords.length}`}><em class="hl">customers<svg class="hl__swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 70 6, 170 4, 296 12" /></svg></em>.</span>
         </h1>
         <p class="lead hero__sub">{hero.sub}</p>
         <div class="hero__actions">
@@ -54,6 +57,8 @@ const [lead, ...rest] = featuredProjects;
       </div>
     </div>
   </section>
+
+  <Ribbon />
 
   <!-- ============ SERVICES ============ -->
   <section class="section" aria-labelledby="services-title">
@@ -93,7 +98,7 @@ const [lead, ...rest] = featuredProjects;
       <div class="featured">
         {lead && (
           <a class="feat feat--lead reveal" href={`/work/#${lead.slug}`}>
-            <Browser src={lead.cover} alt={lead.coverAlt} url={lead.liveUrl} sizes="(max-width: 900px) 92vw, 54vw" />
+            <Browser src={lead.cover} alt={lead.coverAlt} url={lead.liveUrl} sizes="(max-width: 900px) 92vw, 54vw" morph={`shot-${lead.slug}`} />
             <div class="feat__meta">
               <h3>{lead.name}</h3>
               <span>{lead.kind}</span>
@@ -104,7 +109,7 @@ const [lead, ...rest] = featuredProjects;
         <div class="featured__side">
           {rest.map((p) => (
             <a class="feat reveal" href={`/work/#${p.slug}`}>
-              <Browser src={p.cover} alt={p.coverAlt} url={p.liveUrl} sizes="(max-width: 900px) 92vw, 34vw" />
+              <Browser src={p.cover} alt={p.coverAlt} url={p.liveUrl} sizes="(max-width: 900px) 92vw, 34vw" morph={`shot-${p.slug}`} />
               <div class="feat__meta">
                 <h3>{p.name}</h3>
                 <span>{p.kind}</span>
@@ -187,15 +192,21 @@ const [lead, ...rest] = featuredProjects;
     line-height: 0.98;
     letter-spacing: -0.045em;
     text-wrap: balance;
-    animation: title-in 1s var(--ease) both;
   }
-  @keyframes title-in {
+  /* Words rise in one after another. Short (0.6s, 60ms apart) so the headline is fully painted
+     within ~1s; the final clip is wide open so the highlight swoosh is never cut. */
+  .w {
+    display: inline-block;
+    animation: word-in 0.6s var(--ease) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+  @keyframes word-in {
     from {
       clip-path: inset(0 0 100% 0);
-      transform: translateY(0.35em);
+      transform: translateY(0.45em);
     }
     to {
-      clip-path: inset(0 0 -20% 0);
+      clip-path: inset(-50%);
     }
   }
   .hl {
@@ -217,7 +228,7 @@ const [lead, ...rest] = featuredProjects;
     stroke-linecap: round;
     stroke-dasharray: 320;
     stroke-dashoffset: 320;
-    animation: draw 0.9s var(--ease) 0.8s forwards;
+    animation: draw 0.8s var(--ease) 0.65s forwards;
   }
   @keyframes draw {
     to { stroke-dashoffset: 0; }
@@ -428,6 +439,34 @@ const [lead, ...rest] = featuredProjects;
     padding-top: 1.5rem;
     border-top: 2px solid var(--ink);
   }
+  /* Progress line: an accent rule fills over each step's top border, 1 → 2 → 3, as the list
+     scrolls through the viewport. One shared view timeline, staggered ranges. CSS only. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .steps {
+        view-timeline-name: --steps;
+      }
+      .step::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: left;
+        transform: scaleX(0);
+        animation: step-line linear both;
+        animation-timeline: --steps;
+      }
+      .step:nth-child(1)::before { animation-range: entry 60% cover 35%; }
+      .step:nth-child(2)::before { animation-range: cover 35% cover 50%; }
+      .step:nth-child(3)::before { animation-range: cover 50% cover 65%; }
+    }
+  }
+  @keyframes step-line {
+    to { transform: scaleX(1); }
+  }
   .step__num {
     font-family: var(--display);
     font-weight: 600;
@@ -435,11 +474,10 @@ const [lead, ...rest] = featuredProjects;
     line-height: 0.85;
     letter-spacing: -0.06em;
     color: var(--ink);
-    margin-bottom: 0.75rem;
-  }
-  /* Accent as an offset shadow behind ink digits: pops in every palette, text stays readable. */
-  .step:last-child .step__num {
-    text-shadow: 0.07em 0.07em 0 var(--accent);
+    /* Accent as a small offset shadow behind ink digits: a consistent set, readable in every palette.
+       The extra bottom margin keeps the shadow clear of the label below. */
+    text-shadow: 0.045em 0.045em 0 var(--accent);
+    margin-bottom: 1.1rem;
   }
   .step__when {
     font-size: var(--fs-small);

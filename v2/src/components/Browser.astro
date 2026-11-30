@@ -9,11 +9,13 @@ interface Props {
   url: string;
   sizes: string;
   eager?: boolean;
+  /** Shared name for cross-page morphs (native View Transitions). Must be unique on a page. */
+  morph?: string;
 }
-const { src, alt, url, sizes, eager = false } = Astro.props;
+const { src, alt, url, sizes, eager = false, morph } = Astro.props;
 const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
-<div class="browser">
+<div class="browser" style={morph ? `view-transition-name: ${morph}` : undefined}>
   <div class="browser__bar" aria-hidden="true">
     <span class="browser__dots"><i></i><i></i><i></i></span>
     <span class="browser__url">{host}</span>

@@ -10,6 +10,14 @@
 ::view-transition-new(root) {
   animation: vt-in 380ms var(--ease) both;
 }
+/* Shared elements (project screenshots) glide between pages. */
+::view-transition-group(*) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease);
+}
+::view-transition-group(site-header) {
+  animation: none;
+}
 @keyframes vt-out {
   to { opacity: 0; transform: translateY(-8px); }
 }
@@ -31,7 +39,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--base);
+  /* Paper grain: tiny inline SVG noise (no extra request), ~4% black, tiled over the base colour. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      0 0 / 160px 160px,
+    var(--base);
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--fs-body);
@@ -211,6 +223,7 @@ h3 {
   cursor: pointer;
   transition:
     transform var(--fast) var(--ease),
+    box-shadow var(--mid) var(--ease),
     background-color var(--fast) var(--ease),
     color var(--fast) var(--ease),
     border-color var(--fast) var(--ease);
@@ -260,6 +273,37 @@ h3 {
   --btn-bg: var(--ink);
   --btn-fg: var(--base);
   border-color: var(--ink);
+}
+
+/* Micro-interactions: arrows travel, primary buttons glow as they lift. Transform/shadow only. */
+.btn svg[data-icon='arrow'],
+.btn svg[data-icon='external'] {
+  transition: transform var(--mid) var(--ease);
+}
+.btn:hover svg[data-icon='arrow'] {
+  transform: translateX(4px);
+}
+.btn:hover svg[data-icon='external'],
+.link-arrow:hover svg[data-icon='external'] {
+  transform: translate(2px, -2px);
+}
+.btn--primary:hover {
+  box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.on-ink .btn--primary:hover {
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Underline that draws in from the left (used for quiet text links). */
+.u-link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  transition:
+    background-size var(--mid) var(--ease),
+    color var(--fast) var(--ease);
+}
+.u-link:hover {
+  background-size: 100% 1px;
 }
 
 .link-arrow {

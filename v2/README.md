@@ -12,6 +12,7 @@ Brief and decisions: [`V2_BRIEF.md`](V2_BRIEF.md) (v3 section at the top). The p
 | `npm run check` | Astro + TypeScript diagnostics |
 | `npm test` | Vitest unit tests |
 | `npm run shots [slug]` | Re-capture live-site screenshots (desktop + mobile @2x, popups removed) into `src/assets/projects/` |
+| `bash tests/e2e/measure.sh "<label>" [paths...]` | Build + Lighthouse mobile; fails if perf < 99 or a11y/BP/SEO < 100. Run after every design change |
 | `node tests/e2e/qa.mjs [url] [outDir]` | Screenshots: desktop, wide, mobile, reduced motion, no-JS; reports console/request errors |
 | `node tests/e2e/behaviour.mjs [url]` | Nav, composer links, keyboard focus, FAQ, 404 |
 | `node tests/e2e/palettes.mjs [url] [outDir]` | Screenshots every palette and writes a side-by-side comparison page |
@@ -24,7 +25,7 @@ src/
   content/    site.ts (all copy) · projects.ts (data) · palettes.ts (colour options + active one) · types.ts
   lib/        whatsapp.ts (pure link + message helpers)
   scripts/    composer.ts (the only client JS)
-  components/ Layout · Header · Footer · Scores · Img · Browser · Phone · Icon
+  components/ Layout · Header · Footer · Ribbon · Scores · Img · Browser · Phone · Icon
   pages/      index · work · contact · 404
   styles/     tokens.css (3 colours, type, space) · global.css
 ```
@@ -34,7 +35,8 @@ src/
 - Never accent text on `--base`. Focus rings: ink on light surfaces, accent on ink.
 - Palettes live in `src/styles/tokens.css` + `src/content/palettes.ts`. Preview with `?palette=navy|plum|teal|graphite|pine`; set the default with `activePalette`.
 - Headlines in Funnel Display, text in Geist.
-- Motion is CSS: page view transitions, hero rise + phone drift, scroll reveals (movement only, no fade). All off with reduced motion.
+- Motion is CSS only: page morphs (View Transitions), hero word stagger + phone drift, ribbon, step progress line, Work-page phone depth, scroll reveals (movement only). All off with reduced motion. Score rings are deliberately static.
+- Rule: re-run `tests/e2e/measure.sh` after any design change; the scores shown on the site must stay true.
 
 ## Verification (2026-11-30)
 - Build: 4 pages. `astro check`: 0 errors / 0 warnings. Vitest: 10/10. Behaviour script: 12/12 pass.
