@@ -1,4 +1,536 @@
 ---
-import HomeView from '../views/HomeView.astro';
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Phone from '../components/Phone.astro';
+import Browser from '../components/Browser.astro';
+import { projects, featuredProjects } from '../content/projects';
+import { contact, defaultMessage, home } from '../content/site';
+import { whatsappLink } from '../lib/whatsapp';
+
+const { hero, services, work, steps, cta } = home;
+const wa = whatsappLink(contact.phoneE164, defaultMessage);
+// Two phone columns that scroll in opposite directions. Each list is doubled for a seamless loop.
+const colA = [projects[0]!, projects[1]!, projects[2]!, projects[3]!];
+const colB = [projects[2]!, projects[3]!, projects[0]!, projects[1]!];
+const [lead, ...rest] = featuredProjects;
 ---
-<HomeView locale="en" />
+<Layout title={home.meta.title} description={home.meta.description}>
+  <!-- ============ HERO ============ -->
+  <section class="hero-wrap" aria-labelledby="hero-title">
+    <div class="hero on-pine">
+      <div class="hero__copy">
+        <p class="label">{hero.eyebrow}</p>
+        <h1 id="hero-title" class="hero__title">
+          {hero.title[0]} you <em class="hl">customers<svg class="hl__swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 70 6, 170 4, 296 12" /></svg></em>.
+        </h1>
+        <p class="lead hero__sub">{hero.sub}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" />{hero.primary}</a>
+          <a class="btn" href="/work/">{hero.secondary}<Icon name="arrow" /></a>
+        </div>
+        <dl class="hero__stats">
+          {hero.stats.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <!-- Real client sites on phones, drifting past. Decorative: the Work page has the details. -->
+      <div class="hero__phones" aria-hidden="true">
+        <div class="col col--up">
+          <div class="track">
+            {[...colA, ...colA].map((p, i) => <Phone src={p.coverMobile} alt="" eager={i < 2} sizes="(max-width: 760px) 36vw, 15vw" />)}
+          </div>
+        </div>
+        <div class="col col--down">
+          <div class="track">
+            {[...colB, ...colB].map((p, i) => <Phone src={p.coverMobile} alt="" eager={i < 2} sizes="(max-width: 760px) 36vw, 15vw" />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="label">{services.label}</p>
+        <h2 id="services-title">{services.title}</h2>
+      </header>
+      <ul class="services" role="list">
+        {services.items.map((s, i) => (
+          <li class="service reveal">
+            <span class="service__num">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul class="service__points" role="list">
+              {s.points.map((pt) => <li>{pt}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="section section--tight-top" aria-labelledby="work-title">
+    <div class="wrap">
+      <header class="work-head reveal">
+        <div class="section-head">
+          <p class="label">{work.label}</p>
+          <h2 id="work-title">{work.title}</h2>
+        </div>
+        <a class="link-arrow" href="/work/">{work.all}<Icon name="arrow" /></a>
+      </header>
+      <div class="featured">
+        {lead && (
+          <a class="feat feat--lead reveal" href={`/work/#${lead.slug}`}>
+            <Browser src={lead.cover} alt={lead.coverAlt} url={lead.liveUrl} sizes="(max-width: 900px) 92vw, 54vw" />
+            <div class="feat__meta">
+              <h3>{lead.name}</h3>
+              <span>{lead.kind}</span>
+            </div>
+            <p class="feat__tag">{lead.tagline}</p>
+          </a>
+        )}
+        <div class="featured__side">
+          {rest.map((p) => (
+            <a class="feat reveal" href={`/work/#${p.slug}`}>
+              <Browser src={p.cover} alt={p.coverAlt} url={p.liveUrl} sizes="(max-width: 900px) 92vw, 34vw" />
+              <div class="feat__meta">
+                <h3>{p.name}</h3>
+                <span>{p.kind}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section class="section section--tight-top" aria-labelledby="steps-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="label">{steps.label}</p>
+        <h2 id="steps-title">{steps.title}</h2>
+      </header>
+      <ol class="steps" role="list">
+        {steps.items.map((s, i) => (
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">{i + 1}</span>
+            <p class="step__when">{s.when}</p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="wrap cta-wrap" aria-labelledby="cta-title">
+    <div class="cta on-pine reveal">
+      <h2 id="cta-title">{cta.title}</h2>
+      <p class="lead">{cta.text}</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" />{cta.primary}</a>
+        <a class="btn" href="/contact/">{cta.secondary}</a>
+      </div>
+      <span class="cta__orb" aria-hidden="true"></span>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ================= HERO ================= */
+  .hero-wrap {
+    padding: 0 clamp(0.5rem, 1.2vw, 1rem);
+  }
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    min-height: calc(100svh - var(--header-h) - 1rem);
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4.5rem);
+    border-radius: var(--r-lg);
+    overflow: clip;
+    isolation: isolate;
+  }
+  /* Soft glow so the pine card has depth (same hue, no new colour). */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: auto -10% -40% 30%;
+    height: 80%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(255 90 31 / 0.16), transparent);
+    filter: blur(20px);
+  }
+  .hero__copy {
+    align-self: center;
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    max-width: 40rem;
+  }
+  .hero__title {
+    font-size: clamp(3rem, 6.1vw, 6.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    animation: title-in 1s var(--ease) both;
+  }
+  @keyframes title-in {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(0.35em);
+    }
+    to {
+      clip-path: inset(0 0 -20% 0);
+    }
+  }
+  .hl {
+    position: relative;
+    font-style: normal;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+  .hl__swoosh {
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: -0.12em;
+    width: 104%;
+    height: 0.22em;
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    animation: draw 0.9s var(--ease) 0.8s forwards;
+  }
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+  .hero__sub {
+    max-width: 34ch;
+    animation: fade 0.9s var(--ease) 0.35s both;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    animation: fade 0.9s var(--ease) 0.45s both;
+  }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+  .hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem clamp(1.5rem, 3vw, 2.75rem);
+    margin-top: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--cream-14);
+    animation: fade 0.9s var(--ease) 0.55s both;
+  }
+  .hero__stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .hero__stats dd {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .hero__stats dt {
+    font-size: var(--fs-small);
+    color: var(--cream-70);
+  }
+
+  /* Phones */
+  .hero__phones {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    /* Size containment: the phones fill the row the copy defines instead of growing it. */
+    contain: size;
+    align-self: stretch;
+    margin-block: calc(-1 * clamp(2.5rem, 6vw, 5rem));
+    transform: rotate(-6deg) scale(1.08);
+    mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
+  .col {
+    overflow: hidden;
+  }
+  .track {
+    display: grid;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    animation: drift 46s linear infinite;
+  }
+  .col--down .track {
+    animation-direction: reverse;
+  }
+  .hero__phones:hover .track {
+    animation-play-state: paused;
+  }
+  @keyframes drift {
+    to { transform: translateY(calc(-50% - clamp(0.75rem, 1.5vw, 1.25rem) / 2)); }
+  }
+
+  /* ================= SERVICES ================= */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
+  .service {
+    display: grid;
+    align-content: start;
+    gap: 0.85rem;
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-radius: var(--r);
+    background: rgb(255 255 255 / 0.45);
+    border: 1px solid var(--pine-12);
+    transition:
+      background-color var(--mid) var(--ease),
+      color var(--mid) var(--ease),
+      transform var(--mid) var(--ease);
+  }
+  .service:hover {
+    background: var(--pine);
+    color: var(--cream);
+    transform: translateY(-4px);
+  }
+  .service__num {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--pine);
+    color: var(--cream);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    transition: background-color var(--mid) var(--ease), color var(--mid) var(--ease);
+  }
+  .service:hover .service__num {
+    background: var(--orange);
+    color: var(--pine);
+  }
+  .service h3 {
+    font-size: var(--fs-h3);
+  }
+  .service p {
+    color: inherit;
+    opacity: 0.78;
+  }
+  .service__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .service__points li {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-size: 0.82rem;
+    opacity: 0.85;
+  }
+
+  /* ================= WORK ================= */
+  .section--tight-top {
+    padding-top: 0;
+  }
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .work-head .section-head {
+    margin-bottom: 0;
+  }
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  .featured__side {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  .feat {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+    text-decoration: none;
+  }
+  .feat :global(.browser) {
+    transition: transform var(--mid) var(--ease), box-shadow var(--mid) var(--ease);
+  }
+  .feat:hover :global(.browser) {
+    transform: translateY(-6px);
+    box-shadow: 0 40px 70px -35px rgb(15 42 32 / 0.6);
+  }
+  .feat__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .feat__meta h3 {
+    font-size: var(--fs-h3);
+  }
+  .feat--lead .feat__meta h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  }
+  .feat__meta span {
+    color: var(--pine-70);
+    font-size: var(--fs-small);
+  }
+  .feat__tag {
+    color: var(--pine-70);
+    font-size: var(--fs-lead);
+    max-width: 36ch;
+  }
+
+  /* ================= STEPS ================= */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    counter-reset: step;
+  }
+  .step {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--pine);
+  }
+  .step__num {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(4rem, 8vw, 6.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: var(--pine);
+    margin-bottom: 0.75rem;
+  }
+  .step:last-child .step__num {
+    color: var(--orange);
+  }
+  .step__when {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--pine-70);
+  }
+  .step h3 {
+    font-size: var(--fs-h3);
+  }
+  .step p:last-child {
+    color: var(--pine-70);
+    max-width: 30ch;
+  }
+
+  /* ================= CTA ================= */
+  .cta-wrap {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .cta {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 6vw, 5rem);
+    border-radius: var(--r-lg);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .cta h2 {
+    font-size: var(--fs-h1);
+    max-width: 12ch;
+  }
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .cta__orb {
+    position: absolute;
+    z-index: -1;
+    right: -8%;
+    top: 50%;
+    width: clamp(16rem, 34vw, 30rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--orange);
+    transform: translateY(-50%);
+    animation: orb 12s ease-in-out infinite alternate;
+  }
+  @keyframes orb {
+    to { transform: translateY(-42%) scale(1.06); }
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .hero__phones {
+      grid-template-columns: none;
+      contain: none;
+      margin: 0 calc(-1 * clamp(1.5rem, 5vw, 4.5rem)) calc(-1 * clamp(2.5rem, 6vw, 5rem));
+      height: auto;
+      transform: none;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .col--down {
+      display: none;
+    }
+    .track {
+      display: flex;
+      width: max-content;
+      animation-name: drift-x;
+      animation-duration: 40s;
+    }
+    .track :global(.phone) {
+      width: clamp(8.5rem, 30vw, 12rem);
+    }
+    @keyframes drift-x {
+      to { transform: translateX(calc(-50% - clamp(0.75rem, 1.5vw, 1.25rem) / 2)); }
+    }
+    .services,
+    .steps,
+    .featured {
+      grid-template-columns: 1fr;
+    }
+    .cta__orb {
+      top: -18%;
+      bottom: auto;
+      right: -22%;
+      width: 11rem;
+      transform: none;
+      animation: none;
+    }
+  }
+</style>

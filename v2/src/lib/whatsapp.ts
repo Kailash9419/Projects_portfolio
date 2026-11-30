@@ -1,4 +1,4 @@
-/** Pure helpers that build contact links. No network, no storage. */
+/** Pure helpers that build contact links and messages. No network, no storage. */
 
 export function whatsappLink(phoneE164: string, message: string): string {
   const digits = phoneE164.replace(/\D/g, '');
@@ -6,25 +6,35 @@ export function whatsappLink(phoneE164: string, message: string): string {
 }
 
 export function mailtoLink(email: string, subject: string, body: string): string {
-  const params = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  return `mailto:${email}?${params}`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export type MessageParts = {
-  intro: string;
+export type Enquiry = {
   name?: string;
-  nameTemplate: string;
+  business?: string;
   needs: string[];
-  needTemplate: string;
-  fallback: string;
-  join: (items: string[]) => string;
+  message?: string;
 };
 
-/** Compose the pre-filled inquiry message. */
-export function composeMessage(p: MessageParts): string {
-  const lines = [p.intro];
-  const name = p.name?.trim().slice(0, 60);
-  if (name) lines.push(p.nameTemplate.replace('{name}', name));
-  lines.push(p.needs.length ? p.needTemplate.replace('{need}', p.join(p.needs)) : p.fallback);
-  return lines.join(' ');
+const clean = (v: string | undefined, max: number) => (v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+
+/** Join items as "A, B and C". */
+export function joinList(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+/** Compose a friendly, readable enquiry message. */
+export function composeEnquiry(e: Enquiry): string {
+  const name = clean(e.name, 60);
+  const business = clean(e.business, 80);
+  const message = (e.message ?? '').trim().slice(0, 500);
+  let intro = 'Hi DevLabs!';
+  if (name && business) intro += ` I'm ${name} from ${business}.`;
+  else if (name) intro += ` I'm ${name}.`;
+  else if (business) intro += ` I'm writing from ${business}.`;
+  const lines = [intro];
+  lines.push(e.needs.length ? `I need: ${joinList(e.needs)}.` : "I'd like to talk about a project.");
+  if (message) lines.push(message);
+  return lines.join('\n');
 }

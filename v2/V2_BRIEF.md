@@ -5,6 +5,46 @@ The website of **DevLabs Software Studio** (Haldwani, Uttarakhand, India). The s
 
 ---
 
+## v3 — current direction (2026-11-30)
+
+**Owner feedback on v2:** "I don't like this version at all." New requirements: superfast, easy to
+understand, **three colours only** (two major + one ~10% accent), **three pages** (Home, Work,
+Contact), latest tech and award-level polish, *instantly likable*.
+The v2 dark build is in git history (commit 81c4dbb, merged via PR #4). Sections below
+the v3 block describe v2 and are kept for history only.
+
+### Decisions
+| Area | v3 choice | Why |
+|---|---|---|
+| Colours | Cream `#F2EEE5` (~60%), Pine `#0F2A20` (~30%), Orange `#FF5A1F` (~10%) | Warm, trustworthy, local-feeling; orange only on primary buttons and the one highlighted word. Orange is never used as text on cream (2.7:1 fails contrast). |
+| Type | Funnel Display (headings) + Geist (text), self-hosted variable fonts | Recent, characterful, very legible. |
+| Pages | `/`, `/work/`, `/contact/` (+ 404). English only for now. | Owner asked for three pages; Hindi and project detail pages can return later. |
+| Speed | Static Astro 6; **≈1 KB JS total**; native cross-document View Transitions; Speculation Rules prerender; CSS scroll-driven reveals | Latest platform features instead of heavy animation libraries. Astro 7 needs Node ≥ 22.23 (machine has 22.16). |
+| Hero | Pine rounded card: headline "Websites that bring you **customers**." + two columns of real client phone screens drifting in opposite directions | Instantly shows real work; CSS-only animation, paused on hover, off for reduced motion. |
+| Contact | WhatsApp-first composer (needs, name, business, message → live preview bubble → WhatsApp / email). Not a `<form>`, so nothing is ever submitted to a URL. FAQ answers cost, time, fees, ownership. | Removes the friction a small-business owner feels before reaching out. |
+
+### Page content
+- **Home:** hero (+3 stats) → What we build (3 cards) → Recent work (3 live projects) → How it works (3 steps) → CTA band.
+- **Work:** all 4 projects: browser + phone shots, tagline, summary, 2 results, what we built, live link (Valley of Birds marked offline).
+- **Contact:** pine panel with direct channels + composer, then FAQ.
+
+### Measured (production build, Lighthouse 12, mobile throttling)
+| Page | Perf | A11y | Best pr. | SEO | LCP | CLS | TBT | Weight |
+|---|---|---|---|---|---|---|---|---|
+| Home | 99 | 100 | 100 | 100 | 1.8 s | 0.002 | 0 ms | 223 KiB |
+| Work | 99 | 100 | 100 | 100 | 1.7 s | 0 | 0 ms | 192 KiB |
+| Contact | 100 | 100 | 100 | 100 | 1.4 s | 0.01 | 0 ms | 57 KiB |
+
+### Still open
+1. Confirm client results (shown as "as reported by our clients").
+2. Valley of Birds is offline: redeploy or replace.
+3. Confirm the FAQ wording on fees/hosting matches how DevLabs actually bills.
+4. Hindi version and per-project pages: bring back when wanted.
+
+---
+
+# v2 (superseded — kept for history)
+
 > Everything below was added while planning and building v2, following the
 > Heavy Visual Website Bible (`../heavy-visual-web-bible`). Labels used:
 > **[Fact]** verified from files on disk · **[Decision]** chosen for v2 ·

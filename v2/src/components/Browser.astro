@@ -1,0 +1,67 @@
+---
+/** A minimal browser frame around a real desktop screenshot. */
+import type { ImageMetadata } from 'astro';
+import Img from './Img.astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  url: string;
+  sizes: string;
+  eager?: boolean;
+}
+const { src, alt, url, sizes, eager = false } = Astro.props;
+const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true">
+    <span class="browser__dots"><i></i><i></i><i></i></span>
+    <span class="browser__url">{host}</span>
+  </div>
+  <Img src={src} alt={alt} sizes={sizes} eager={eager} />
+</div>
+
+<style>
+  .browser {
+    border-radius: var(--r);
+    overflow: hidden;
+    background: var(--pine);
+    box-shadow: 0 30px 60px -35px rgb(15 42 32 / 0.55);
+    outline: 1px solid var(--pine-12);
+  }
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 2.3rem;
+    padding-inline: 0.9rem;
+  }
+  .browser__dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .browser__dots i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--cream-14);
+  }
+  .browser__url {
+    margin-inline: auto;
+    padding: 0.15rem 0.9rem;
+    border-radius: 999px;
+    background: var(--cream-14);
+    color: var(--cream-70);
+    font-size: 0.75rem;
+    max-width: 60%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .browser :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+</style>
