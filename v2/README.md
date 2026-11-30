@@ -14,27 +14,29 @@ Brief and decisions: [`V2_BRIEF.md`](V2_BRIEF.md) (v3 section at the top). The p
 | `npm run shots [slug]` | Re-capture live-site screenshots (desktop + mobile @2x, popups removed) into `src/assets/projects/` |
 | `node tests/e2e/qa.mjs [url] [outDir]` | Screenshots: desktop, wide, mobile, reduced motion, no-JS; reports console/request errors |
 | `node tests/e2e/behaviour.mjs [url]` | Nav, composer links, keyboard focus, FAQ, 404 |
+| `node tests/e2e/palettes.mjs [url] [outDir]` | Screenshots every palette and writes a side-by-side comparison page |
 
 Node ≥ 22.12 (Astro 6). Upgrading Node to ≥ 22.23 allows Astro 7.
 
 ## Structure
 ```text
 src/
-  content/    site.ts (all copy) · projects.ts (data) · types.ts
+  content/    site.ts (all copy) · projects.ts (data) · palettes.ts (colour options + active one) · types.ts
   lib/        whatsapp.ts (pure link + message helpers)
   scripts/    composer.ts (the only client JS)
-  components/ Layout · Header · Footer · Img · Browser · Phone · Icon
+  components/ Layout · Header · Footer · Scores · Img · Browser · Phone · Icon
   pages/      index · work · contact · 404
   styles/     tokens.css (3 colours, type, space) · global.css
 ```
 
 ## Design rules
-- Only cream, pine and orange (opacity tints of cream/pine are fine). Orange ≈10%: primary buttons, one highlight.
-- Never orange text on cream (fails contrast).
+- Three colours only, as tokens: `--base` (~60%), `--ink` (~30%), `--accent` (~10%: primary buttons, one highlight). Tints via `color-mix` are fine.
+- Never accent text on `--base`. Focus rings: ink on light surfaces, accent on ink.
+- Palettes live in `src/styles/tokens.css` + `src/content/palettes.ts`. Preview with `?palette=navy|plum|teal|graphite|pine`; set the default with `activePalette`.
 - Headlines in Funnel Display, text in Geist.
 - Motion is CSS: page view transitions, hero rise + phone drift, scroll reveals (movement only, no fade). All off with reduced motion.
 
 ## Verification (2026-11-30)
 - Build: 4 pages. `astro check`: 0 errors / 0 warnings. Vitest: 10/10. Behaviour script: 12/12 pass.
-- Lighthouse mobile (production): Perf 99–100, A11y 100, Best practices 100, SEO 100 on all three pages.
+- Lighthouse mobile (production, re-measured after the speed strip + palettes): Perf 99–100, A11y 100, Best practices 100, SEO 100 on all three pages and with an alternate palette. These are the numbers shown in the speed strip and footer.
 - Not yet done: real-device test, screen-reader pass, Safari/Firefox (View Transitions and scroll reveals degrade gracefully there).

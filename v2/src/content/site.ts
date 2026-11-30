@@ -56,6 +56,19 @@ export const home = {
       },
     ],
   },
+  quality: {
+    label: 'Built for real phones',
+    title: 'Super fast, even on slow internet.',
+    lead: 'Your customers won’t wait. Everything we build opens in seconds, reloads instantly and keeps working on weak mobile signals. We put four things first on every project:',
+    // The proof line: this website's own measured scores (keep in sync with README → Verification).
+    note: 'Proof: this website scores 99–100 on all four in Google Lighthouse (mobile test, November 2026).',
+    scores: [
+      { score: 99, name: 'Performance', plain: 'Loads fast, reloads instantly, even on 3G.' },
+      { score: 100, name: 'Accessibility', plain: 'Easy for everyone to read and use.' },
+      { score: 100, name: 'Best practices', plain: 'Secure, modern and error-free.' },
+      { score: 100, name: 'SEO', plain: 'Easy for customers to find on Google.' },
+    ],
+  },
   work: {
     label: 'Recent work',
     title: 'Real businesses, live today.',

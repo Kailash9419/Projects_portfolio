@@ -1,8 +1,9 @@
 ---
-import { contact, nav } from '../content/site';
+import { contact, home, nav } from '../content/site';
 const year = new Date().getFullYear();
+const scores = home.quality.scores;
 ---
-<footer class="footer on-pine">
+<footer class="footer on-ink">
   <div class="wrap footer__inner">
     <p class="footer__brand">devlabs<span aria-hidden="true">.</span></p>
     <nav aria-label="Footer">
@@ -15,7 +16,16 @@ const year = new Date().getFullYear();
       <li><a href={`tel:+${contact.phoneE164}`}>{contact.phoneDisplay}</a></li>
       <li><a href={contact.instagram} target="_blank" rel="noopener">Instagram</a></li>
     </ul>
-    <p class="footer__meta">© {year} DevLabs Software Studio<br />{contact.city}</p>
+    <div class="footer__meta">
+      <p>© {year} DevLabs Software Studio<br />{contact.city}</p>
+      <p class="footer__lh">
+        <span class="visually-hidden">Google Lighthouse scores for this site: </span>
+        {scores.map((s) => (
+          <span class="footer__lh-item" title={`${s.name}: ${s.score}`}><i aria-hidden="true"></i>{s.score}<span class="visually-hidden"> {s.name},</span></span>
+        ))}
+        <span aria-hidden="true" class="footer__lh-label">Lighthouse</span>
+      </p>
+    </div>
   </div>
 </footer>
 
@@ -37,24 +47,50 @@ const year = new Date().getFullYear();
     line-height: 1;
   }
   .footer__brand span {
-    color: var(--orange);
+    color: var(--accent);
   }
   .footer__list {
     display: grid;
     gap: 0.4rem;
   }
   .footer a {
-    color: var(--cream-70);
+    color: var(--base-70);
     text-decoration: none;
     transition: color var(--fast) var(--ease);
   }
   .footer a:hover {
-    color: var(--cream);
+    color: var(--base);
   }
   .footer__meta {
-    color: var(--cream-70);
+    display: grid;
+    gap: 1rem;
+    justify-items: end;
+    color: var(--base-70);
     font-size: var(--fs-small);
     text-align: right;
+  }
+  .footer__lh {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .footer__lh-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--base);
+    font-weight: 600;
+  }
+  .footer__lh-item i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .footer__lh-label {
+    font-size: 0.75rem;
   }
   @media (max-width: 860px) {
     .footer__inner {
@@ -65,6 +101,7 @@ const year = new Date().getFullYear();
     }
     .footer__meta {
       text-align: left;
+      justify-items: start;
       grid-column: 1 / -1;
     }
   }

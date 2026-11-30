@@ -3,6 +3,7 @@ import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Phone from '../components/Phone.astro';
 import Browser from '../components/Browser.astro';
+import Scores from '../components/Scores.astro';
 import { projects, featuredProjects } from '../content/projects';
 import { contact, defaultMessage, home } from '../content/site';
 import { whatsappLink } from '../lib/whatsapp';
@@ -17,7 +18,7 @@ const [lead, ...rest] = featuredProjects;
 <Layout title={home.meta.title} description={home.meta.description}>
   <!-- ============ HERO ============ -->
   <section class="hero-wrap" aria-labelledby="hero-title">
-    <div class="hero on-pine">
+    <div class="hero on-ink">
       <div class="hero__copy">
         <p class="label">{hero.eyebrow}</p>
         <h1 id="hero-title" class="hero__title">
@@ -75,6 +76,9 @@ const [lead, ...rest] = featuredProjects;
       </ul>
     </div>
   </section>
+
+  <!-- ============ QUALITY (Lighthouse scores) ============ -->
+  <Scores />
 
   <!-- ============ WORK ============ -->
   <section class="section section--tight-top" aria-labelledby="work-title">
@@ -134,7 +138,7 @@ const [lead, ...rest] = featuredProjects;
 
   <!-- ============ CTA ============ -->
   <section class="wrap cta-wrap" aria-labelledby="cta-title">
-    <div class="cta on-pine reveal">
+    <div class="cta on-ink reveal">
       <h2 id="cta-title">{cta.title}</h2>
       <p class="lead">{cta.text}</p>
       <div class="cta__actions">
@@ -169,7 +173,7 @@ const [lead, ...rest] = featuredProjects;
     inset: auto -10% -40% 30%;
     height: 80%;
     z-index: -1;
-    background: radial-gradient(closest-side, rgb(255 90 31 / 0.16), transparent);
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
     filter: blur(20px);
   }
   .hero__copy {
@@ -197,7 +201,7 @@ const [lead, ...rest] = featuredProjects;
   .hl {
     position: relative;
     font-style: normal;
-    color: var(--orange);
+    color: var(--accent);
     white-space: nowrap;
   }
   .hl__swoosh {
@@ -208,7 +212,7 @@ const [lead, ...rest] = featuredProjects;
     width: 104%;
     height: 0.22em;
     fill: none;
-    stroke: var(--orange);
+    stroke: var(--accent);
     stroke-width: 7;
     stroke-linecap: round;
     stroke-dasharray: 320;
@@ -237,7 +241,7 @@ const [lead, ...rest] = featuredProjects;
     gap: 1rem clamp(1.5rem, 3vw, 2.75rem);
     margin-top: 0.75rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--cream-14);
+    border-top: 1px solid var(--base-14);
     animation: fade 0.9s var(--ease) 0.55s both;
   }
   .hero__stats div {
@@ -253,7 +257,7 @@ const [lead, ...rest] = featuredProjects;
   }
   .hero__stats dt {
     font-size: var(--fs-small);
-    color: var(--cream-70);
+    color: var(--base-70);
   }
 
   /* Phones */
@@ -301,15 +305,15 @@ const [lead, ...rest] = featuredProjects;
     padding: clamp(1.5rem, 2.6vw, 2.25rem);
     border-radius: var(--r);
     background: rgb(255 255 255 / 0.45);
-    border: 1px solid var(--pine-12);
+    border: 1px solid var(--ink-12);
     transition:
       background-color var(--mid) var(--ease),
       color var(--mid) var(--ease),
       transform var(--mid) var(--ease);
   }
   .service:hover {
-    background: var(--pine);
-    color: var(--cream);
+    background: var(--ink);
+    color: var(--base);
     transform: translateY(-4px);
   }
   .service__num {
@@ -318,16 +322,16 @@ const [lead, ...rest] = featuredProjects;
     width: 2.6rem;
     height: 2.6rem;
     border-radius: 50%;
-    background: var(--pine);
-    color: var(--cream);
+    background: var(--ink);
+    color: var(--base);
     font-weight: 600;
     font-size: 0.9rem;
     margin-bottom: 1.25rem;
     transition: background-color var(--mid) var(--ease), color var(--mid) var(--ease);
   }
   .service:hover .service__num {
-    background: var(--orange);
-    color: var(--pine);
+    background: var(--accent);
+    color: var(--ink);
   }
   .service h3 {
     font-size: var(--fs-h3);
@@ -385,7 +389,7 @@ const [lead, ...rest] = featuredProjects;
   }
   .feat:hover :global(.browser) {
     transform: translateY(-6px);
-    box-shadow: 0 40px 70px -35px rgb(15 42 32 / 0.6);
+    box-shadow: 0 40px 70px -35px color-mix(in srgb, var(--ink) 60%, transparent);
   }
   .feat__meta {
     display: flex;
@@ -401,11 +405,11 @@ const [lead, ...rest] = featuredProjects;
     font-size: clamp(1.6rem, 2.6vw, 2.2rem);
   }
   .feat__meta span {
-    color: var(--pine-70);
+    color: var(--ink-70);
     font-size: var(--fs-small);
   }
   .feat__tag {
-    color: var(--pine-70);
+    color: var(--ink-70);
     font-size: var(--fs-lead);
     max-width: 36ch;
   }
@@ -422,7 +426,7 @@ const [lead, ...rest] = featuredProjects;
     display: grid;
     gap: 0.6rem;
     padding-top: 1.5rem;
-    border-top: 2px solid var(--pine);
+    border-top: 2px solid var(--ink);
   }
   .step__num {
     font-family: var(--display);
@@ -430,22 +434,23 @@ const [lead, ...rest] = featuredProjects;
     font-size: clamp(4rem, 8vw, 6.5rem);
     line-height: 0.85;
     letter-spacing: -0.06em;
-    color: var(--pine);
+    color: var(--ink);
     margin-bottom: 0.75rem;
   }
+  /* Accent as an offset shadow behind ink digits: pops in every palette, text stays readable. */
   .step:last-child .step__num {
-    color: var(--orange);
+    text-shadow: 0.07em 0.07em 0 var(--accent);
   }
   .step__when {
     font-size: var(--fs-small);
     font-weight: 600;
-    color: var(--pine-70);
+    color: var(--ink-70);
   }
   .step h3 {
     font-size: var(--fs-h3);
   }
   .step p:last-child {
-    color: var(--pine-70);
+    color: var(--ink-70);
     max-width: 30ch;
   }
 
@@ -481,7 +486,7 @@ const [lead, ...rest] = featuredProjects;
     width: clamp(16rem, 34vw, 30rem);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--orange);
+    background: var(--accent);
     transform: translateY(-50%);
     animation: orb 12s ease-in-out infinite alternate;
   }

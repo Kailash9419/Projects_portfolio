@@ -25,9 +25,9 @@ const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
   .browser {
     border-radius: var(--r);
     overflow: hidden;
-    background: var(--pine);
-    box-shadow: 0 30px 60px -35px rgb(15 42 32 / 0.55);
-    outline: 1px solid var(--pine-12);
+    background: var(--ink);
+    box-shadow: 0 30px 60px -35px color-mix(in srgb, var(--ink) 55%, transparent);
+    outline: 1px solid var(--ink-12);
   }
   .browser__bar {
     display: flex;
@@ -44,14 +44,14 @@ const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
     width: 0.55rem;
     height: 0.55rem;
     border-radius: 50%;
-    background: var(--cream-14);
+    background: var(--base-14);
   }
   .browser__url {
     margin-inline: auto;
     padding: 0.15rem 0.9rem;
     border-radius: 999px;
-    background: var(--cream-14);
-    color: var(--cream-70);
+    background: var(--base-14);
+    color: var(--base-70);
     font-size: 0.75rem;
     max-width: 60%;
     white-space: nowrap;

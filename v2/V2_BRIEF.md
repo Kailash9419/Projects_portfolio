@@ -16,15 +16,23 @@ the v3 block describe v2 and are kept for history only.
 ### Decisions
 | Area | v3 choice | Why |
 |---|---|---|
-| Colours | Cream `#F2EEE5` (~60%), Pine `#0F2A20` (~30%), Orange `#FF5A1F` (~10%) | Warm, trustworthy, local-feeling; orange only on primary buttons and the one highlighted word. Orange is never used as text on cream (2.7:1 fails contrast). |
+| Colours | Semantic tokens `--base` (~60%), `--ink` (~30%), `--accent` (~10%). Default palette **Pine & Tangerine**: `#F2EEE5` / `#0F2A20` / `#FF5A1F`. Four alternatives (Navy & Lime, Plum & Saffron, Teal & Coral, Graphite & Sunflower) can be previewed with `?palette=<id>`; switch the default in `src/content/palettes.ts`. | Accent is never text on `--base`; focus rings are ink on light surfaces and accent on ink, so every palette passes WCAG AA. Regenerate the comparison sheet with `node tests/e2e/palettes.mjs`. |
 | Type | Funnel Display (headings) + Geist (text), self-hosted variable fonts | Recent, characterful, very legible. |
 | Pages | `/`, `/work/`, `/contact/` (+ 404). English only for now. | Owner asked for three pages; Hindi and project detail pages can return later. |
 | Speed | Static Astro 6; **≈1 KB JS total**; native cross-document View Transitions; Speculation Rules prerender; CSS scroll-driven reveals | Latest platform features instead of heavy animation libraries. Astro 7 needs Node ≥ 22.23 (machine has 22.16). |
 | Hero | Pine rounded card: headline "Websites that bring you **customers**." + two columns of real client phone screens drifting in opposite directions | Instantly shows real work; CSS-only animation, paused on hover, off for reduced motion. |
 | Contact | WhatsApp-first composer (needs, name, business, message → live preview bubble → WhatsApp / email). Not a `<form>`, so nothing is ever submitted to a URL. FAQ answers cost, time, fees, ownership. | Removes the friction a small-business owner feels before reaching out. |
 
+### Speed & quality message (2026-11-30, owner request)
+Home has a dark strip after "What we build": **"Super fast, even on slow internet."** It states that
+everything DevLabs builds opens in seconds, reloads instantly and keeps working on weak mobile
+signals, and that four things come first on every project: **Performance, Accessibility, Best practices, SEO**.
+Each has a Lighthouse-style ring (fills and counts up on scroll, CSS only) and a plain-English line.
+The numbers are this site's real Lighthouse scores, stated as proof under the strip. The footer repeats
+them subtly on every page. If the site changes, re-measure and update `home.quality.scores`.
+
 ### Page content
-- **Home:** hero (+3 stats) → What we build (3 cards) → Recent work (3 live projects) → How it works (3 steps) → CTA band.
+- **Home:** hero (+3 stats) → What we build (3 cards) → Speed & quality strip (4 rings) → Recent work (3 live projects) → How it works (3 steps) → CTA band.
 - **Work:** all 4 projects: browser + phone shots, tagline, summary, 2 results, what we built, live link (Valley of Birds marked offline).
 - **Contact:** pine panel with direct channels + composer, then FAQ.
 

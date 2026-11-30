@@ -1,24 +1,56 @@
 /*
  * DevLabs v3 design tokens.
  * Three colours only (60 / 30 / 10):
- *   cream  — page background, most surfaces            (~60%)
- *   pine   — text, hero card, CTA bands, footer         (~30%)
- *   orange — primary buttons and one highlight per view (~10%)
- * Tints of cream/pine (via opacity) are allowed for lines and muted text; no new hues.
+ *   --base   — page background, most surfaces            (~60%)
+ *   --ink    — text, hero card, CTA bands, footer         (~30%)
+ *   --accent — primary buttons and one highlight per view (~10%)
+ * Tints of base/ink (via color-mix) are allowed for lines and muted text; no new hues.
+ * Rule: accent is never used as text on --base (only on --ink, or as a fill behind ink text).
+ *
+ * Palettes: pick one with <html data-palette="…">. Preview any of them with ?palette=<name>.
+ * All five pass WCAG AA for every text pairing the site uses.
  */
+:root,
+[data-palette='pine'] {
+  /* Pine & Tangerine — warm, local, trustworthy */
+  --base: #f2eee5;
+  --ink: #0f2a20;
+  --accent: #ff5a1f;
+}
+[data-palette='navy'] {
+  /* Navy & Lime — techy, fresh, confident */
+  --base: #f3f3ee;
+  --ink: #0e1b33;
+  --accent: #c8f25c;
+}
+[data-palette='plum'] {
+  /* Plum & Saffron — festive, premium, Indian warmth */
+  --base: #f7f1e8;
+  --ink: #2a1433;
+  --accent: #ffb21e;
+}
+[data-palette='teal'] {
+  /* Teal & Coral — calm, friendly, approachable */
+  --base: #eef2ef;
+  --ink: #0d3b40;
+  --accent: #ff7a5c;
+}
+[data-palette='graphite'] {
+  /* Graphite & Sunflower — bold, modern, high contrast */
+  --base: #f0efea;
+  --ink: #18181b;
+  --accent: #ffd23f;
+}
+
 :root {
   color-scheme: light;
 
-  --cream: #f2eee5;
-  --pine: #0f2a20;
-  --orange: #ff5a1f;
-
-  /* Derived (same hues, different opacity) */
-  --pine-70: rgb(15 42 32 / 0.7);
-  --pine-12: rgb(15 42 32 / 0.12);
-  --pine-06: rgb(15 42 32 / 0.06);
-  --cream-70: rgb(242 238 229 / 0.72);
-  --cream-14: rgb(242 238 229 / 0.14);
+  /* Derived tints (same hues, different opacity) — follow whichever palette is active. */
+  --ink-70: color-mix(in srgb, var(--ink) 70%, transparent);
+  --ink-12: color-mix(in srgb, var(--ink) 12%, transparent);
+  --ink-06: color-mix(in srgb, var(--ink) 6%, transparent);
+  --base-70: color-mix(in srgb, var(--base) 72%, transparent);
+  --base-14: color-mix(in srgb, var(--base) 14%, transparent);
 
   --display: 'Funnel Display Variable', ui-sans-serif, system-ui, sans-serif;
   --sans: 'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;

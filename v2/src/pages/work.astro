@@ -65,7 +65,7 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
   {anyUnverified && <p class="wrap note">{w.resultsNote}</p>}
 
   <section class="wrap cta-wrap" aria-labelledby="work-cta">
-    <div class="cta on-pine reveal">
+    <div class="cta on-ink reveal">
       <h2 id="work-cta">{w.ctaTitle}</h2>
       <p class="lead">{w.ctaText}</p>
       <div class="cta__actions">
@@ -103,7 +103,7 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
     display: inline-block;
     padding: 0.45rem 1rem;
     border-radius: 999px;
-    border: 1px solid var(--pine-12);
+    border: 1px solid var(--ink-12);
     background: rgb(255 255 255 / 0.45);
     font-size: 0.92rem;
     font-weight: 500;
@@ -111,8 +111,8 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
     transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
   }
   .jump a:hover {
-    background: var(--pine);
-    color: var(--cream);
+    background: var(--ink);
+    color: var(--base);
   }
 
   /* ================= Project rows ================= */
@@ -156,7 +156,7 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
     align-items: center;
     font-size: var(--fs-small);
     font-weight: 500;
-    color: var(--pine-70);
+    color: var(--ink-70);
   }
   .num {
     display: grid;
@@ -164,8 +164,8 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: var(--pine);
-    color: var(--cream);
+    background: var(--ink);
+    color: var(--base);
     font-size: 0.75rem;
     font-weight: 600;
   }
@@ -180,7 +180,7 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
     max-width: 30ch;
   }
   .project__summary {
-    color: var(--pine-70);
+    color: var(--ink-70);
     max-width: 42ch;
   }
   .results {
@@ -202,7 +202,7 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
   }
   .results dt {
     font-size: var(--fs-small);
-    color: var(--pine-70);
+    color: var(--ink-70);
   }
   .delivered ul {
     display: flex;
@@ -212,18 +212,18 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
   .delivered li {
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
-    border: 1px solid var(--pine-12);
+    border: 1px solid var(--ink-12);
     font-size: 0.85rem;
   }
   .offline {
     font-size: var(--fs-small);
-    color: var(--pine-70);
+    color: var(--ink-70);
     padding-left: 0.8rem;
-    border-left: 3px solid var(--orange);
+    border-left: 3px solid var(--accent);
   }
   .note {
     font-size: var(--fs-small);
-    color: var(--pine-70);
+    color: var(--ink-70);
     padding-bottom: 2rem;
   }
 

@@ -1,0 +1,166 @@
+---
+/**
+ * "Built right" strip: Lighthouse-style score rings.
+ * The arc and the number animate as the strip scrolls into view (CSS scroll-driven animation +
+ * a registered integer property for the count-up). Without support, or with reduced motion,
+ * the final values simply show. Screen readers get plain text ("99 out of 100").
+ */
+import { home } from '../content/site';
+const q = home.quality;
+---
+<section class="wrap scores-wrap" aria-labelledby="scores-title">
+  <div class="scores on-ink">
+    <div class="scores__intro">
+      <p class="label">{q.label}</p>
+      <h2 id="scores-title">{q.title}</h2>
+      <p class="scores__lead">{q.lead}</p>
+    </div>
+    <ul class="scores__list" role="list">
+      {q.scores.map((s) => (
+        <li class="score" style={`--score:${s.score}`}>
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring__track" cx="60" cy="60" r="52" pathLength="100" />
+              <circle class="ring__arc" cx="60" cy="60" r="52" pathLength="100" />
+            </svg>
+            <span class="ring__num"></span>
+          </div>
+          <h3 class="score__name">{s.name} <span class="visually-hidden">: {s.score} out of 100</span></h3>
+          <p class="score__plain">{s.plain}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="scores__note">{q.note}</p>
+  </div>
+</section>
+
+<style>
+  @property --n {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+  .scores-wrap {
+    padding-bottom: var(--section);
+  }
+  .scores {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+    padding: clamp(2rem, 4.5vw, 3.5rem);
+    border-radius: var(--r-lg);
+  }
+  .scores__intro {
+    display: grid;
+    gap: 1rem;
+  }
+  .scores__intro h2 {
+    font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+  }
+  .scores__lead {
+    color: var(--base-70);
+    max-width: 36ch;
+  }
+  .scores__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+  .score {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  .ring {
+    position: relative;
+    width: clamp(5.5rem, 8vw, 7rem);
+    aspect-ratio: 1;
+    margin-bottom: 0.4rem;
+  }
+  .ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .ring circle {
+    fill: none;
+    stroke-width: 7;
+  }
+  .ring__track {
+    stroke: var(--base-14);
+  }
+  .ring__arc {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--score));
+  }
+  .ring__num {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    letter-spacing: -0.03em;
+    --n: var(--score);
+    counter-reset: n var(--n);
+  }
+  .ring__num::after {
+    content: counter(n);
+  }
+  .score__name {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .score__plain {
+    color: var(--base-70);
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    max-width: 18ch;
+  }
+  .scores__note {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    color: var(--base-70);
+    border-top: 1px solid var(--base-14);
+    padding-top: 1rem;
+  }
+
+  /* Fill the rings and count up as the strip scrolls in (Chromium today; others show final values). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ring__arc {
+        animation: ring-fill linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+      .ring__num {
+        animation: count-up linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+    }
+  }
+  @keyframes ring-fill {
+    from { stroke-dashoffset: 100; }
+  }
+  @keyframes count-up {
+    from { --n: 0; }
+  }
+
+  @media (max-width: 960px) {
+    .scores {
+      grid-template-columns: 1fr;
+    }
+    .scores__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+  }
+</style>

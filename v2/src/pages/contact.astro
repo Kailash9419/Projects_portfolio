@@ -12,7 +12,7 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
 <Layout title={c.meta.title} description={c.meta.description}>
   <section class="wrap contact" aria-labelledby="contact-title">
     <!-- Left: who to talk to -->
-    <div class="panel on-pine">
+    <div class="panel on-ink">
       <p class="label">{c.label}</p>
       <h1 id="contact-title">{c.title}</h1>
       <p class="lead">{c.sub}</p>
@@ -136,7 +136,7 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     font-size: var(--fs-small);
     font-weight: 500;
     letter-spacing: 0.02em;
-    color: var(--cream-70);
+    color: var(--base-70);
   }
   .direct {
     display: grid;
@@ -152,19 +152,19 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     transition: background-color var(--fast) var(--ease);
   }
   .direct a:hover {
-    background: var(--cream-14);
+    background: var(--base-14);
   }
   .direct b {
     display: block;
     font-weight: 600;
   }
   .direct a span:last-child {
-    color: var(--cream-70);
+    color: var(--base-70);
     font-size: 0.95rem;
     line-height: 1.35;
   }
   .direct a b {
-    color: var(--cream);
+    color: var(--base);
   }
   .direct__icon {
     display: grid;
@@ -173,23 +173,23 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    border: 1px solid var(--cream-14);
+    border: 1px solid var(--base-14);
   }
   .direct__icon :global(svg) {
     width: 1.2rem;
     height: 1.2rem;
   }
   .direct__icon--accent {
-    background: var(--orange);
-    border-color: var(--orange);
-    color: var(--pine);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
   }
   .panel__city {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.5rem;
-    color: var(--cream-70);
+    color: var(--base-70);
     font-size: var(--fs-small);
   }
   .panel__city :global(svg) {
@@ -204,7 +204,7 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     gap: 1.4rem;
     padding: clamp(1.5rem, 4vw, 3rem);
     border-radius: var(--r-lg);
-    border: 1px solid var(--pine-12);
+    border: 1px solid var(--ink-12);
     background: rgb(255 255 255 / 0.5);
   }
   .composer__needs {
@@ -241,27 +241,27 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     min-height: 2.75rem;
     padding: 0.45rem 1.05rem;
     border-radius: 999px;
-    border: 1.5px solid var(--pine-12);
-    background: var(--cream);
+    border: 1.5px solid var(--ink-12);
+    background: var(--base);
     font-weight: 500;
     font-size: 0.95rem;
     transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease);
   }
   .chip:hover span {
-    border-color: var(--pine);
+    border-color: var(--ink);
   }
   .chip input:checked + span {
-    background: var(--pine);
-    border-color: var(--pine);
-    color: var(--cream);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--base);
   }
   .chip input:checked + span::before {
     content: '✓';
     margin-right: 0.4rem;
-    color: var(--orange);
+    color: var(--accent);
   }
   .chip input:focus-visible + span {
-    outline: 3px solid var(--orange);
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
   }
   .fields {
@@ -281,20 +281,20 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     min-height: 3.1rem;
     padding: 0.75rem 1rem;
     border-radius: var(--r-sm);
-    border: 1.5px solid var(--pine-12);
-    background: var(--cream);
+    border: 1.5px solid var(--ink-12);
+    background: var(--base);
     font-weight: 400;
     resize: vertical;
     transition: border-color var(--fast) var(--ease);
   }
   .field input:focus,
   .field textarea:focus {
-    border-color: var(--pine);
+    border-color: var(--ink);
     outline: none;
   }
   .field input:focus-visible,
   .field textarea:focus-visible {
-    outline: 3px solid var(--orange);
+    outline: 3px solid var(--ink);
     outline-offset: 1px;
   }
   .preview {
@@ -304,15 +304,15 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
   .preview__label {
     font-size: var(--fs-small);
     font-weight: 500;
-    color: var(--pine-70);
+    color: var(--ink-70);
   }
   .preview__bubble {
     width: fit-content;
     max-width: 100%;
     padding: 0.85rem 1.1rem;
     border-radius: 18px 18px 18px 4px;
-    background: var(--pine);
-    color: var(--cream);
+    background: var(--ink);
+    color: var(--base);
     font-size: 0.95rem;
     line-height: 1.5;
     white-space: pre-line;
@@ -324,7 +324,7 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
   }
   .composer__privacy {
     font-size: var(--fs-small);
-    color: var(--pine-70);
+    color: var(--ink-70);
   }
 
   /* FAQ */
@@ -339,10 +339,10 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     max-width: 10ch;
   }
   .faq__list {
-    border-top: 1.5px solid var(--pine);
+    border-top: 1.5px solid var(--ink);
   }
   .qa {
-    border-bottom: 1px solid var(--pine-12);
+    border-bottom: 1px solid var(--ink-12);
   }
   .qa summary {
     display: flex;
@@ -366,7 +366,7 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    background: var(--pine-06);
+    background: var(--ink-06);
     transition: background-color var(--fast) var(--ease), transform var(--mid) var(--ease);
   }
   .qa__icon::before,
@@ -384,14 +384,14 @@ const config = JSON.stringify({ phone: contact.phoneE164, email: contact.email, 
     transition: transform var(--mid) var(--ease);
   }
   .qa[open] .qa__icon {
-    background: var(--orange);
+    background: var(--accent);
   }
   .qa[open] .qa__icon::after {
     transform: translate(-50%, -50%) rotate(0deg);
   }
   .qa p {
     padding-bottom: 1.4rem;
-    color: var(--pine-70);
+    color: var(--ink-70);
     max-width: 56ch;
     font-size: var(--fs-lead);
   }
