@@ -10,8 +10,8 @@ ok((await p.locator('h1').count()) === 1, 'home has one h1');
 ok((await p.locator('.nav__link[aria-current="page"]').textContent()) === 'Home', 'home nav item marked current');
 await p.click('.nav__link:has-text("Work")');
 await p.waitForURL('**/work/');
-ok((await p.locator('article.project').count()) === 7, 'work page lists all 7 projects');
-ok((await p.locator('a.link-arrow[href^="https://"]').count()) === 7, 'all 7 projects link to their live site');
+ok((await p.locator('article.project').count()) === 8, 'work page lists all 8 projects');
+ok((await p.locator('a.link-arrow[href^="https://"]').count()) === 8, 'all 8 projects link to their live site');
 await p.click('.nav__link:has-text("Contact")');
 await p.waitForURL('**/contact/');
 

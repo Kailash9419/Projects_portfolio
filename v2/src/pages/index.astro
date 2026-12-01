@@ -13,8 +13,10 @@ const { hero, services, work, steps, cta } = home;
 const wa = whatsappLink(contact.phoneE164, defaultMessage);
 // Two phone columns that scroll in opposite directions. Each list is doubled for a seamless loop.
 // Hero phones show client sites only: for a shop owner, real businesses are the proof.
+// Four phones per column keeps the home page at Lighthouse 99 (five costs a point). Column B leads
+// with the last client site, so with five every one still appears in one column or the other.
 const colA = clientProjects.slice(0, 4);
-const colB = [...clientProjects.slice(2, 4), ...clientProjects.slice(0, 2)];
+const colB = [...clientProjects.slice(-1), ...clientProjects.slice(0, 3)];
 const [lead, ...rest] = featuredProjects;
 // Hero headline words, animated one after another (the last word carries the highlight).
 const heroWords = [...hero.title[0].split(' '), 'you'];
