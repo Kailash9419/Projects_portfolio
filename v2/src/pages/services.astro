@@ -1,0 +1,501 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Browser from '../components/Browser.astro';
+import Phone from '../components/Phone.astro';
+import ChatMock from '../components/mocks/ChatMock.astro';
+import AdminMock from '../components/mocks/AdminMock.astro';
+import UpdatesMock from '../components/mocks/UpdatesMock.astro';
+import { projects } from '../content/projects';
+import { services, servicesPage as s } from '../content/services';
+import { contact, defaultMessage } from '../content/site';
+import { whatsappLink } from '../lib/whatsapp';
+
+const wa = whatsappLink(contact.phoneE164, defaultMessage);
+const pad = (n: number) => String(n).padStart(2, '0');
+const project = (slug: string) => projects.find((p) => p.slug === slug);
+// Scroll-linked rail: each section exposes a named view timeline the rail can follow (CSS only).
+const timelineScope = services.map((x) => `--s-${x.id}`).join(', ');
+---
+<Layout title={s.meta.title} description={s.meta.description}>
+  <!-- ============ HEAD + INDEX ============ -->
+  <section class="wrap svc-head" aria-labelledby="svc-title">
+    <p class="label">{s.label}</p>
+    <h1 id="svc-title">{s.title}</h1>
+    <p class="lead">{s.sub}</p>
+
+    <ol class="index" role="list">
+      {services.map((x, i) => (
+        <li>
+          <a class="tile" href={`#${x.id}`}>
+            <span class="tile__num">{pad(i + 1)}</span>
+            <span class="tile__name">{x.name}</span>
+            <span class="tile__pitch">{x.pitch}</span>
+            <span class="tile__go" aria-hidden="true"><Icon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <div class="wrap svc-layout" style={`timeline-scope: ${timelineScope}`}>
+    <nav class="rail" aria-label="Services on this page">
+      <ol role="list">
+        {services.map((x, i) => (
+          <li>
+            <a href={`#${x.id}`}>
+              <span class="rail__num">{pad(i + 1)}</span>{x.name}
+              <span class="rail__mark" aria-hidden="true" style={`animation-timeline: --s-${x.id}`}></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="svc-list">
+      {services.map((x, i) => {
+        const proj = x.visual.kind === 'project' ? project(x.visual.slug) : undefined;
+        const seen = x.seenIn.map(project).filter((p) => p !== undefined);
+        return (
+          <section id={x.id} class:list={['svc', { 'svc--flip': i % 2 === 1 }]} style={`view-timeline-name: --s-${x.id}`} aria-labelledby={`${x.id}-title`}>
+            <div class="svc__text">
+              <p class="svc__num" aria-hidden="true">{pad(i + 1)}</p>
+              <h2 id={`${x.id}-title`}>{x.name}</h2>
+              <p class="svc__pitch">{x.pitch}</p>
+              <p class="svc__body">{x.text}</p>
+
+              <h3 class="svc__sub">{s.includesTitle}</h3>
+              <ul class="checks" role="list">
+                {x.includes.map((item) => <li>{item}</li>)}
+              </ul>
+
+              <h3 class="svc__sub">{s.goodForTitle}</h3>
+              <ul class="chips" role="list">
+                {x.goodFor.map((g) => <li>{g}</li>)}
+              </ul>
+
+              {seen.length > 0 && (
+                <p class="svc__seen">
+                  <span>{s.seenInTitle}:</span>
+                  {seen.map((p) => (
+                    <a class="link-arrow" href={`/work/#${p!.slug}`}>{p!.name}<Icon name="arrow" /></a>
+                  ))}
+                </p>
+              )}
+            </div>
+
+            <div class="svc__visual">
+              {proj ? (
+                <div class="pair">
+                  <Browser src={proj.cover} alt={proj.coverAlt} url={proj.liveUrl} sizes="(max-width: 960px) 90vw, 40vw" />
+                  <Phone class="pair__phone" src={proj.coverMobile} alt={proj.mobileAlt} sizes="(max-width: 960px) 26vw, 10vw" />
+                </div>
+              ) : x.visual.kind === 'chat' ? (
+                <ChatMock />
+              ) : x.visual.kind === 'updates' ? (
+                <UpdatesMock />
+              ) : (
+                <AdminMock />
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- ============ EVERY PROJECT ============ -->
+  <section class="wrap every-wrap" aria-labelledby="every-title">
+    <div class="every on-ink">
+      <header class="every__head">
+        <p class="label">{s.everyLabel}</p>
+        <h2 id="every-title">{s.everyTitle}</h2>
+      </header>
+      <ul class="every__grid" role="list">
+        {s.every.map((e, i) => (
+          <li>
+            <span class="every__num">{pad(i + 1)}</span>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="wrap cta-wrap" aria-labelledby="svc-cta">
+    <div class="cta">
+      <h2 id="svc-cta">{s.ctaTitle}</h2>
+      <p class="lead">{s.ctaText}</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" />Start on WhatsApp</a>
+        <a class="btn" href="/contact/">Other ways to reach us<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ================= Head + index ================= */
+  .svc-head {
+    display: grid;
+    gap: 1.1rem;
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 5rem);
+  }
+  .svc-head h1 {
+    font-size: var(--fs-h1);
+    max-width: 15ch;
+    animation: rise-in 0.9s var(--ease) both;
+  }
+  .svc-head .lead {
+    animation: rise-in 0.9s var(--ease) 0.1s both;
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(18px); }
+  }
+  .index {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1.2vw, 1rem);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    animation: rise-in 0.9s var(--ease) 0.2s both;
+  }
+  .tile {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    height: 100%;
+    padding: clamp(1.25rem, 2.2vw, 1.75rem);
+    padding-right: 3.5rem;
+    border-radius: var(--r);
+    border: 1px solid var(--ink-12);
+    background: color-mix(in srgb, white 45%, transparent);
+    text-decoration: none;
+    transition:
+      background-color var(--mid) var(--ease),
+      color var(--mid) var(--ease),
+      transform var(--mid) var(--ease);
+  }
+  .tile:hover {
+    background: var(--ink);
+    color: var(--base);
+    transform: translateY(-3px);
+  }
+  .tile__num {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    opacity: 0.7;
+  }
+  .tile__name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: var(--fs-h3);
+    letter-spacing: -0.02em;
+  }
+  .tile__pitch {
+    opacity: 0.78;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .tile__go {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    transition: background-color var(--mid) var(--ease), border-color var(--mid) var(--ease), transform var(--mid) var(--ease);
+  }
+  .tile__go :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    transform: rotate(90deg);
+  }
+  .tile:hover .tile__go {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+    transform: translateY(2px);
+  }
+
+  /* ================= Layout with rail ================= */
+  .svc-layout {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-bottom: var(--section);
+  }
+  .rail {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    align-self: start;
+    padding-top: 1.5rem;
+  }
+  .rail ol {
+    display: grid;
+    gap: 0.15rem;
+    border-left: 1px solid var(--ink-12);
+  }
+  .rail a {
+    position: relative;
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.55rem 0 0.55rem 1rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--fast) var(--ease);
+  }
+  .rail a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .rail__num {
+    color: var(--ink-70);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Marker on the rail line for the section being read (CSS scroll timeline; hidden if unsupported). */
+  .rail__mark {
+    position: absolute;
+    left: -2px;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rail__mark {
+        animation-name: rail-on;
+        animation-duration: auto;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes rail-on {
+    0%, 30% { transform: scaleY(0); }
+    36%, 64% { transform: scaleY(1); }
+    70%, 100% { transform: scaleY(0); }
+  }
+
+  /* ================= Service sections ================= */
+  .svc-list {
+    display: grid;
+  }
+  .svc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    border-top: 1px solid var(--ink-12);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  .svc:first-child {
+    border-top: 0;
+    padding-top: 1.5rem;
+  }
+  .svc--flip .svc__visual {
+    order: -1;
+  }
+  .svc__text {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .svc__num {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(3rem, 5.5vw, 4.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    text-shadow: 0.045em 0.045em 0 var(--accent);
+  }
+  .svc h2 {
+    font-size: var(--fs-h2);
+  }
+  .svc__pitch {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: var(--fs-lead);
+    line-height: 1.35;
+    max-width: 30ch;
+  }
+  .svc__body {
+    color: var(--ink-70);
+    max-width: 46ch;
+  }
+  .svc__sub {
+    margin-top: 0.6rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-70);
+  }
+  .checks {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .checks li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  .checks li::before {
+    content: '';
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--ink) no-repeat center / 0.7rem
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    transform: translateY(0.18rem);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chips li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--ink-12);
+    background: color-mix(in srgb, white 45%, transparent);
+    font-size: 0.88rem;
+  }
+  .svc__seen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.1rem;
+    margin-top: 0.8rem;
+  }
+  .svc__seen span {
+    font-size: var(--fs-small);
+    color: var(--ink-70);
+  }
+  .svc__visual {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .pair {
+    position: relative;
+    padding-bottom: 10%;
+  }
+  .pair :global(.pair__phone) {
+    position: absolute;
+    right: -3%;
+    bottom: 0;
+    width: 26%;
+  }
+
+  /* ================= Every project ================= */
+  .every-wrap {
+    padding-bottom: var(--section);
+  }
+  .every {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    padding: clamp(2rem, 5vw, 4rem);
+    border-radius: var(--r-lg);
+  }
+  .every__head {
+    display: grid;
+    gap: 1rem;
+  }
+  .every__head h2 {
+    font-size: var(--fs-h2);
+    max-width: 16ch;
+  }
+  .every__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 3rem);
+  }
+  .every__grid li {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding-top: 1rem;
+    border-top: 1px solid var(--base-14);
+  }
+  .every__num {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .every__grid h3 {
+    font-size: var(--fs-h3);
+  }
+  .every__grid p {
+    color: var(--base-70);
+  }
+
+  /* ================= CTA ================= */
+  .cta-wrap {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .cta {
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+    padding: clamp(2rem, 5vw, 4rem);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--ink-12);
+    background: color-mix(in srgb, white 45%, transparent);
+  }
+  .cta h2 {
+    font-size: var(--fs-h2);
+  }
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* ================= Responsive ================= */
+  @media (max-width: 1100px) {
+    .svc-layout {
+      grid-template-columns: 1fr;
+    }
+    .rail {
+      display: none;
+    }
+  }
+  @media (max-width: 960px) {
+    .index {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .svc {
+      grid-template-columns: 1fr;
+    }
+    .svc--flip .svc__visual {
+      order: 0;
+    }
+    .svc__visual {
+      position: static;
+    }
+    .every__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .index,
+    .every__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

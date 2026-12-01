@@ -1,0 +1,106 @@
+---
+import Layout from '../components/Layout.astro';
+import { contact, privacyPage as p } from '../content/site';
+
+// Turn the studio email address inside the text into a mailto link.
+const parts = (text: string) => text.split(contact.email);
+---
+<Layout title={p.meta.title} description={p.meta.description}>
+  <article class="wrap privacy">
+    <header class="privacy__head">
+      <p class="label">{p.label}</p>
+      <h1>{p.title}</h1>
+      <p class="privacy__updated">{p.updated}</p>
+    </header>
+    <div class="privacy__body">
+      {p.sections.map((s) => (
+        <section>
+          <h2><span class="privacy__n">{s.n}.</span> {s.h}</h2>
+          <p>
+            {parts(s.p).map((chunk, i, all) => (
+              <>
+                {chunk}
+                {i < all.length - 1 && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+              </>
+            ))}
+          </p>
+          {s.sub && (
+            <div class="privacy__sub">
+              <h3>{s.sub.h}</h3>
+              <p>{s.sub.p}</p>
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .privacy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .privacy__head {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .privacy__head h1 {
+    font-size: var(--fs-h1);
+  }
+  .privacy__updated {
+    color: var(--ink-70);
+    font-size: var(--fs-small);
+  }
+  .privacy__body {
+    display: grid;
+    border-top: 1.5px solid var(--ink);
+  }
+  .privacy__body section {
+    display: grid;
+    gap: 0.6rem;
+    padding-block: 1.6rem;
+    border-bottom: 1px solid var(--ink-12);
+  }
+  .privacy__body h2 {
+    font-size: var(--fs-h3);
+  }
+  .privacy__n {
+    text-shadow: 0.06em 0.06em 0 var(--accent);
+  }
+  .privacy__body p {
+    color: var(--ink-70);
+    max-width: 62ch;
+    font-size: var(--fs-lead);
+  }
+  .privacy__body a {
+    color: var(--ink);
+    text-underline-offset: 0.2em;
+  }
+  .privacy__sub {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    background: var(--ink-06);
+  }
+  .privacy__sub h3 {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .privacy__sub p {
+    font-size: 1rem;
+  }
+  @media (max-width: 860px) {
+    .privacy {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

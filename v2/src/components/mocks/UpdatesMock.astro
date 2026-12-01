@@ -1,0 +1,126 @@
+---
+/** "Send us a message, it's done" support thread with a before/after card, in HTML/CSS. Decorative. */
+---
+<div class="upd" aria-hidden="true">
+  <div class="upd__thread">
+    <p class="bubble bubble--you"><span>You</span>Can you update the menu prices for Diwali and add the new sweets box?</p>
+    <p class="bubble bubble--us"><span>DevLabs</span>Done ✓ Prices updated and “Diwali Sweets Box” is live. Have a great festival!</p>
+  </div>
+  <div class="upd__card">
+    <div class="upd__row">
+      <span>Masala chai</span>
+      <s>₹60</s>
+      <b>₹70</b>
+    </div>
+    <div class="upd__row">
+      <span>Paneer wrap</span>
+      <s>₹140</s>
+      <b>₹150</b>
+    </div>
+    <div class="upd__row upd__row--new">
+      <span>Diwali Sweets Box</span>
+      <i>New</i>
+      <b>₹499</b>
+    </div>
+    <p class="upd__live"><span></span>Live on your site</p>
+  </div>
+</div>
+
+<style>
+  .upd {
+    display: grid;
+    gap: 1rem;
+    width: min(28rem, 100%);
+    margin-inline: auto;
+  }
+  .upd__thread {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .bubble {
+    max-width: 86%;
+    padding: 0.75rem 1rem;
+    border-radius: 16px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .bubble span {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .bubble--you {
+    justify-self: start;
+    background: #fff;
+    border: 1px solid var(--ink-12);
+    border-bottom-left-radius: 4px;
+  }
+  .bubble--us {
+    justify-self: end;
+    background: var(--ink);
+    color: var(--base);
+    border-bottom-right-radius: 4px;
+  }
+  .bubble--us span {
+    color: var(--accent);
+    opacity: 1;
+  }
+  .upd__card {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1rem;
+    border-radius: var(--r);
+    background: #fff;
+    border: 1px solid var(--ink-12);
+    box-shadow: 0 30px 60px -35px color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+  .upd__row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    background: var(--ink-06);
+    font-size: 0.9rem;
+  }
+  .upd__row s {
+    color: var(--ink-70);
+  }
+  .upd__row b {
+    font-family: var(--display);
+    font-weight: 600;
+  }
+  .upd__row--new {
+    background: var(--ink);
+    color: var(--base);
+  }
+  .upd__row i {
+    font-style: normal;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .upd__live {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    color: var(--ink-70);
+  }
+  .upd__live span {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--ink-12);
+  }
+</style>

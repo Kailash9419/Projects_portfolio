@@ -45,9 +45,16 @@ them subtly on every page. If the site changes, re-measure and update `home.qual
 | 8 | Paper grain on the cream background | ~400-byte inline SVG noise, no request | 99–100/100/100/100 |
 All motion is off for reduced motion; where a feature is unsupported the page simply stays still.
 
+### Services page, footer & privacy (2026-12-01, owner request)
+- **Pages are now:** Home, **Services** (new), Work, Contact, plus **Privacy** and 404. Nav shows four; on phones under 480px "Home" hides (the logo links home).
+- **Services page:** six numbered index tiles → one detailed section per service (promise, plain explanation, "What you get", "Good for", links to real projects) with a visual that stays in view: client screenshots for Websites, Stores and Bookings; HTML/CSS illustrations (no images) for Dashboards, WhatsApp and Updates. Desktop has a sticky rail whose marker follows the section being read (CSS scroll timeline). Then "Included in every project" and a CTA.
+- **[Owner to confirm]** the capabilities listed per service (e.g. discount codes, reminders, staff logins, health checks) match what DevLabs offers.
+- **Footer:** logo + short description + Lighthouse scores + © line; link groups "Services" and "Studio"; "Get in touch" with icons and location; full-width "DevLabs." wordmark (capital D and L). Every footer link is tested to resolve. The bottom bar and the "Reduce motion" switch were removed at the owner's request (the device-level reduced-motion setting is still respected).
+- **Privacy page:** factual description of this site (stores nothing, no cookies, no analytics). **[Owner to review.]** Terms of Service and cookie settings were deliberately not added: no terms text exists yet, and the site sets no cookies.
+
 ### Page content
 - **Home:** hero (+3 stats) → What we build (3 cards) → Speed & quality strip (4 rings) → Recent work (3 live projects) → How it works (3 steps) → CTA band.
-- **Work:** all 4 projects: browser + phone shots, tagline, summary, 2 results, what we built, live link (Valley of Birds marked offline).
+- **Work:** all 7 projects (client, own product and personal): browser + phone shots, tagline, summary, 2 results, what we built, live link.
 - **Contact:** pine panel with direct channels + composer, then FAQ.
 
 ### Measured (production build, Lighthouse 12, mobile throttling)
@@ -59,7 +66,7 @@ All motion is off for reduced motion; where a feature is unsupported the page si
 
 ### Still open
 1. Confirm client results (shown as "as reported by our clients").
-2. Valley of Birds is offline: redeploy or replace.
+2. ~~Valley of Birds is offline~~ Resolved 2026-12-01: new domain https://www.valleyofbird.com/ (live, real screenshots captured).
 3. Confirm the FAQ wording on fees/hosting matches how DevLabs actually bills.
 4. Hindi version and per-project pages: bring back when wanted.
 
@@ -94,7 +101,14 @@ All motion is off for reduced motion; where a feature is unsupported the page si
 |---|---|---|---|---|---|
 | 01 | `level-40-wellness` | Level 40 Wellness | Café + store + bookings | 2024 | https://level40wellness.com |
 | 02 | `mudkraft` | Mudkraft | Online store | 2024 | https://mudkraft.com |
-| 03 | `valley-of-birds` | Valley of Birds | Travel + leads | 2023 | https://valleyofbird.vercel.app |
+| 03 | `valley-of-birds` | Valley of Birds | Travel + leads | 2023 | https://www.valleyofbird.com/ (old vercel.app URL is dead) |
+| — | `shubh-patrika` | Shubh Patrika | Own product: invitation platform | — | https://shubh-patrika-delta.vercel.app/ |
+| — | `road-to-doomsday` | The Road to Doomsday | Personal: interactive guide | 2026 | https://road-to-doomsday-nu.vercel.app/ |
+| — | `mayank-portfolio` | Mayank Attri Portfolio | Personal: developer portfolio | 2026 | https://mayank-portfolio-dun.vercel.app/ |
+
+**Added 2026-12-01:** the last three rows. Each project now has a `type` (client / own product / personal), shown as a tag on the Work page.
+The new three have **no results figures** (none were provided). Shubh Patrika has **no year** (not shown on its site), and its "own product" label is **[owner to confirm]**.
+**Display order** is a one-time random shuffle, kept in `displayOrder` in `site/src/content/projects.ts`: Road to Doomsday, Valley of Birds, Mudkraft, Bharat Laundry, Level 40 Wellness, Mayank Attri Portfolio, Shubh Patrika. The home hero phones show client sites only.
 | 04 | `bharat-laundry` | Bharat Laundry | SaaS / ops | 2024 | https://bharat-laundary.vercel.app |
 
 - **[Assumption]** The v1 metrics (e.g. "3x online orders", "2.5x revenue", "+40% lead

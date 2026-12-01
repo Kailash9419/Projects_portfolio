@@ -1,0 +1,103 @@
+---
+/** WhatsApp-style automated conversation, drawn in HTML/CSS (no images). Decorative. */
+---
+<div class="chat" aria-hidden="true">
+  <div class="chat__bar">
+    <span class="chat__avatar">M</span>
+    <span><b>Mudkraft</b><small>Business account · replies instantly</small></span>
+  </div>
+  <div class="chat__body">
+    <p class="msg msg--in">Hi! Is the clay handi in stock?<time>10:02</time></p>
+    <p class="msg msg--out"><span class="msg__tag">Auto-reply</span>Yes, 12 in stock 🙌 Order in one tap: mudkraft.com/handi<time>10:02</time></p>
+    <p class="msg msg--out msg--card"><span class="msg__tag">Order update</span><b>Order #1042 confirmed ✓</b>2 × Clay handi · ₹1,240 paid via UPI<time>10:09</time></p>
+    <p class="msg msg--out msg--card"><span class="msg__tag">Delivery</span><b>Out for delivery 🚚</b>Arriving today before 6 pm<time>11:30</time></p>
+    <p class="msg msg--in">Wow, that was fast. Thank you!<time>11:31</time></p>
+  </div>
+</div>
+
+<style>
+  .chat {
+    width: min(23rem, 100%);
+    margin-inline: auto;
+    border-radius: 28px;
+    padding: 7px;
+    background: #0a0a0a;
+    box-shadow: 0 40px 70px -35px color-mix(in srgb, var(--ink) 70%, transparent);
+  }
+  .chat__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+    border-radius: 22px 22px 0 0;
+    background: var(--ink);
+    color: var(--base);
+  }
+  .chat__bar b {
+    display: block;
+    font-size: 0.95rem;
+  }
+  .chat__bar small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--base-70);
+  }
+  .chat__avatar {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .chat__body {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1rem 0.85rem 1.2rem;
+    border-radius: 0 0 22px 22px;
+    background:
+      radial-gradient(circle at 20% 20%, var(--ink-06), transparent 40%),
+      var(--base);
+  }
+  .msg {
+    position: relative;
+    max-width: 82%;
+    padding: 0.55rem 0.8rem 1.15rem;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .msg time {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.3rem;
+    font-size: 0.62rem;
+    opacity: 0.65;
+  }
+  .msg--in {
+    justify-self: start;
+    background: #fff;
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+  }
+  .msg--out {
+    justify-self: end;
+    background: var(--ink);
+    color: var(--base);
+    border-bottom-right-radius: 4px;
+  }
+  .msg--card b {
+    display: block;
+  }
+  .msg__tag {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+</style>
