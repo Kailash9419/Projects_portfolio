@@ -54,7 +54,7 @@ All motion is off for reduced motion; where a feature is unsupported the page si
 
 ### Page content
 - **Home:** hero (+3 stats) → What we build (3 cards) → Speed & quality strip (4 rings) → Recent work (3 live projects) → How it works (3 steps) → CTA band.
-- **Work:** all 7 projects (client, own product and personal): browser + phone shots, tagline, summary, 2 results, what we built, live link.
+- **Work:** all 8 projects (client, own product and personal): browser + phone shots, tagline, summary, 2 results, what we built, live link.
 - **Contact:** pine panel with direct channels + composer, then FAQ.
 
 ### Measured (production build, Lighthouse 12, mobile throttling)
@@ -103,12 +103,13 @@ All motion is off for reduced motion; where a feature is unsupported the page si
 | 02 | `mudkraft` | Mudkraft | Online store | 2024 | https://mudkraft.com |
 | 03 | `valley-of-birds` | Valley of Birds | Travel + leads | 2023 | https://www.valleyofbird.com/ (old vercel.app URL is dead) |
 | — | `shubh-patrika` | Shubh Patrika | Own product: invitation platform | — | https://shubh-patrika-delta.vercel.app/ |
+| — | `maa-varahi-darshan` | Maa Varahi Darshan | Client: cab & pilgrimage booking (Haldwani) | 2026 | https://maa-varahi-darshan.vercel.app/ |
 | — | `road-to-doomsday` | The Road to Doomsday | Personal: interactive guide | 2026 | https://road-to-doomsday-nu.vercel.app/ |
 | — | `mayank-portfolio` | Mayank Attri Portfolio | Personal: developer portfolio | 2026 | https://mayank-portfolio-dun.vercel.app/ |
 
 **Added 2026-12-01:** the last three rows. Each project now has a `type` (client / own product / personal), shown as a tag on the Work page.
-The new three have **no results figures** (none were provided). Shubh Patrika has **no year** (not shown on its site), and its "own product" label is **[owner to confirm]**.
-**Display order** is a one-time random shuffle, kept in `displayOrder` in `site/src/content/projects.ts`: Road to Doomsday, Valley of Birds, Mudkraft, Bharat Laundry, Level 40 Wellness, Mayank Attri Portfolio, Shubh Patrika. The home hero phones show client sites only.
+The new four (incl. Maa Varahi Darshan, added later on 2026-12-01; year 2026 and "client" label **[owner to confirm]**) have **no results figures** (none were provided). Shubh Patrika has **no year** (not shown on its site), and its "own product" label is **[owner to confirm]**.
+**Display order** is a one-time random shuffle, kept in `displayOrder` in `site/src/content/projects.ts`: Road to Doomsday, Valley of Birds, Mudkraft, Bharat Laundry, Maa Varahi Darshan, Level 40 Wellness, Mayank Attri Portfolio, Shubh Patrika. The home hero phones show client sites only.
 | 04 | `bharat-laundry` | Bharat Laundry | SaaS / ops | 2024 | https://bharat-laundary.vercel.app |
 
 - **[Assumption]** The v1 metrics (e.g. "3x online orders", "2.5x revenue", "+40% lead

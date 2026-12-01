@@ -14,6 +14,8 @@ import rdDesktop from '../assets/projects/road-to-doomsday-desktop.png';
 import rdMobile from '../assets/projects/road-to-doomsday-mobile.png';
 import spDesktop from '../assets/projects/shubh-patrika-desktop.png';
 import spMobile from '../assets/projects/shubh-patrika-mobile.png';
+import mvdDesktop from '../assets/projects/maa-varahi-darshan-desktop.png';
+import mvdMobile from '../assets/projects/maa-varahi-darshan-mobile.png';
 
 // Facts come from the v1 site. Results are flagged verified:false until the owner confirms them.
 const all: Project[] = [
@@ -162,17 +164,37 @@ const all: Project[] = [
     mobileAlt: 'Mayank Attri portfolio on a phone: the 3D box stack.',
     featured: false,
   },
+  {
+    slug: 'maa-varahi-darshan',
+    name: 'Maa Varahi Darshan',
+    kind: 'Cab & pilgrimage booking',
+    type: 'client',
+    year: 2026,
+    tagline: 'Temple darshan, Char Dham Yatra and all-India cabs from Kathgodam.',
+    summary:
+      'A travel brand for a Haldwani cab service: 33 destinations, temple and yatra guides, the full fleet, and a fare request that lands straight on WhatsApp.',
+    delivered: ['Trip & fare request form', 'WhatsApp booking', '33 destination guides', 'Fleet showcase'],
+    results: [],
+    liveUrl: 'https://maa-varahi-darshan.vercel.app/',
+    status: 'live',
+    cover: mvdDesktop,
+    coverMobile: mvdMobile,
+    coverAlt: 'Maa Varahi Darshan home page: “Every road in India, travelled with faith.” beside a “Where are you going?” fare form.',
+    mobileAlt: 'Maa Varahi Darshan on a phone: the headline, trust badges and the trip form.',
+    featured: false,
+  },
 ];
 
 /**
  * Display order everywhere (Work page, numbering, hero). Shuffled once at random on 2026-12-01
- * at the owner's request; edit this list to reorder.
+ * at the owner's request (Maa Varahi Darshan slotted in at random later the same day); edit this list to reorder.
  */
 const displayOrder = [
   'road-to-doomsday',
   'valley-of-birds',
   'mudkraft',
   'bharat-laundry',
+  'maa-varahi-darshan',
   'level-40-wellness',
   'mayank-portfolio',
   'shubh-patrika',

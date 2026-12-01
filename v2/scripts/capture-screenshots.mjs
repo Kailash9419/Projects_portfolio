@@ -14,6 +14,7 @@ const projects = {
   'road-to-doomsday': 'https://road-to-doomsday-nu.vercel.app/',
   'shubh-patrika': 'https://shubh-patrika-delta.vercel.app/',
   'bharat-laundry': 'https://bharat-laundary.vercel.app',
+  'maa-varahi-darshan': 'https://maa-varahi-darshan.vercel.app/',
 };
 const chrome = [
   process.env.CHROME,
