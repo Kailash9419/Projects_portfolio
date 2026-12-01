@@ -12,8 +12,6 @@ const projects = {
   'valley-of-birds': 'https://valleyofbird.vercel.app',
   'bharat-laundry': 'https://bharat-laundary.vercel.app',
 };
-// How far to scroll for the second ("detail") view used on the work wall.
-const detailScroll = { 'bharat-laundry': 1640 };
 const chrome = [
   process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -71,13 +69,6 @@ for (const [slug, url] of Object.entries(projects)) {
     await page.waitForTimeout(5000); // let intro animations and delayed popups appear
     await clearInterruptions(page);
     await page.screenshot({ path: resolve(out, `${slug}-${name}.png`) });
-    if (name === 'desktop') {
-      // A second, deeper view for the work wall, so it doesn't repeat the hero.
-      await page.mouse.wheel(0, detailScroll[slug] ?? 1100);
-      await page.waitForTimeout(2500);
-      await clearInterruptions(page);
-      await page.screenshot({ path: resolve(out, `${slug}-detail.png`) });
-    }
     await ctx.close();
   }
 }

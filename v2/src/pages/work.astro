@@ -1,0 +1,281 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Phone from '../components/Phone.astro';
+import Browser from '../components/Browser.astro';
+import { projects } from '../content/projects';
+import { contact, defaultMessage, workPage as w } from '../content/site';
+import { whatsappLink } from '../lib/whatsapp';
+
+const wa = whatsappLink(contact.phoneE164, defaultMessage);
+const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
+---
+<Layout title={w.meta.title} description={w.meta.description}>
+  <section class="wrap page-head">
+    <p class="label">{w.label}</p>
+    <h1>{w.title}</h1>
+    <p class="lead">{w.sub}</p>
+    <ul class="jump" role="list" aria-label="Projects">
+      {projects.map((p) => <li><a href={`#${p.slug}`}>{p.name}</a></li>)}
+    </ul>
+  </section>
+
+  <div class="wrap projects">
+    {projects.map((p, i) => (
+      <article id={p.slug} class:list={['project', { 'project--flip': i % 2 === 1 }]} aria-labelledby={`${p.slug}-title`}>
+        <div class="project__media reveal">
+          <Browser src={p.cover} alt={p.coverAlt} url={p.liveUrl} sizes="(max-width: 960px) 92vw, 56vw" eager={i === 0} morph={`shot-${p.slug}`} />
+          <Phone class="project__phone" src={p.coverMobile} alt={p.mobileAlt} sizes="(max-width: 960px) 28vw, 13vw" />
+        </div>
+
+        <div class="project__body reveal">
+          <p class="project__kind"><span class="num">0{i + 1}</span>{p.kind} · {p.year}</p>
+          <h2 id={`${p.slug}-title`}>{p.name}</h2>
+          <p class="project__tag">{p.tagline}</p>
+          <p class="project__summary">{p.summary}</p>
+
+          <dl class="results">
+            {p.results.map((r) => (
+              <div>
+                <dt>{r.label}</dt>
+                <dd>{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="delivered">
+            <h3 class="visually-hidden">{w.delivered}</h3>
+            <ul role="list">
+              {p.delivered.map((d) => <li>{d}</li>)}
+            </ul>
+          </div>
+
+          {p.status === 'live' ? (
+            <a class="link-arrow" href={p.liveUrl} target="_blank" rel="noopener">
+              {w.visit}<span class="visually-hidden"> {p.name} (opens in a new tab)</span><Icon name="external" />
+            </a>
+          ) : (
+            <p class="offline" role="note">{w.offline}</p>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  {anyUnverified && <p class="wrap note">{w.resultsNote}</p>}
+
+  <section class="wrap cta-wrap" aria-labelledby="work-cta">
+    <div class="cta on-ink reveal">
+      <h2 id="work-cta">{w.ctaTitle}</h2>
+      <p class="lead">{w.ctaText}</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" />Start on WhatsApp</a>
+        <a class="btn" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: 1.1rem;
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .page-head h1 {
+    font-size: var(--fs-h1);
+    max-width: 14ch;
+    animation: rise-in 0.9s var(--ease) both;
+  }
+  .page-head .lead {
+    animation: rise-in 0.9s var(--ease) 0.1s both;
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(18px); }
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .jump a {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--ink-12);
+    background: rgb(255 255 255 / 0.45);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+  }
+  .jump a:hover {
+    background: var(--ink);
+    color: var(--base);
+  }
+
+  /* ================= Project rows ================= */
+  .projects {
+    display: grid;
+    gap: clamp(5rem, 12vw, 9rem);
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+  .project--flip .project__media {
+    order: 2;
+  }
+  .project__media {
+    position: relative;
+    padding-bottom: 8%;
+  }
+  .project__media :global(.project__phone) {
+    position: absolute;
+    right: -3%;
+    bottom: 0;
+    width: 24%;
+  }
+  .project--flip .project__media :global(.project__phone) {
+    right: auto;
+    left: -3%;
+  }
+  /* Depth: the phone travels faster than the browser behind it while the project scrolls past.
+     Transform-only, scroll-driven (no JS). Off for reduced motion; static where unsupported. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .project__media :global(.project__phone) {
+        animation: phone-depth linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes phone-depth {
+    from { transform: translateY(56px); }
+    to { transform: translateY(-56px); }
+  }
+  .project__body {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .project__kind {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--ink-70);
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--base);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .project h2 {
+    font-size: var(--fs-h2);
+  }
+  .project__tag {
+    font-family: var(--display);
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    line-height: 1.35;
+    max-width: 30ch;
+  }
+  .project__summary {
+    color: var(--ink-70);
+    max-width: 42ch;
+  }
+  .results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin-block: 0.5rem;
+  }
+  .results div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .results dd {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .results dt {
+    font-size: var(--fs-small);
+    color: var(--ink-70);
+  }
+  .delivered ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .delivered li {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--ink-12);
+    font-size: 0.85rem;
+  }
+  .offline {
+    font-size: var(--fs-small);
+    color: var(--ink-70);
+    padding-left: 0.8rem;
+    border-left: 3px solid var(--accent);
+  }
+  .note {
+    font-size: var(--fs-small);
+    color: var(--ink-70);
+    padding-bottom: 2rem;
+  }
+
+  /* CTA (same as home) */
+  .cta-wrap {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .cta {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 5rem);
+    border-radius: var(--r-lg);
+  }
+  .cta h2 {
+    font-size: var(--fs-h1);
+  }
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 960px) {
+    .project {
+      grid-template-columns: 1fr;
+    }
+    .project--flip .project__media {
+      order: 0;
+    }
+    .project--flip .project__media :global(.project__phone) {
+      left: auto;
+      right: -2%;
+    }
+    .project__media :global(.project__phone) {
+      width: 26%;
+      right: -2%;
+    }
+  }
+</style>

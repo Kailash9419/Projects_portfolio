@@ -1,4 +1,30 @@
-/* Reset, base and layout primitives. Feature styles live in their components. */
+/* Reset, base type, layout primitives and shared components. */
+
+/* Native cross-document page transitions (no router JS). Browsers without support just navigate. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-out 220ms var(--ease) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 380ms var(--ease) both;
+}
+/* Shared elements (project screenshots) glide between pages. */
+::view-transition-group(*) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease);
+}
+::view-transition-group(site-header) {
+  animation: none;
+}
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
 *,
 *::before,
 *::after {
@@ -8,31 +34,29 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--header-h);
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  /* Paper grain: tiny inline SVG noise (no extra request), ~4% black, tiled over the base colour. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      0 0 / 160px 160px,
+    var(--base);
+  color: var(--ink);
   font-family: var(--sans);
   font-size: var(--fs-body);
   line-height: 1.6;
-  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
-:lang(hi) body {
-  line-height: 1.75;
-}
-
 img,
 svg,
-video,
-canvas,
-picture {
+picture,
+video {
   display: block;
   max-width: 100%;
 }
@@ -47,8 +71,8 @@ a {
 
 button,
 input,
-select,
-textarea {
+textarea,
+select {
   font: inherit;
   color: inherit;
 }
@@ -65,35 +89,44 @@ figure {
   margin: 0;
 }
 
-h1,
-h2,
-h3 {
-  font-weight: 400;
-}
-
 ul[role='list'],
 ol[role='list'] {
   list-style: none;
   padding: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
 :focus-visible {
-  outline: none;
-  box-shadow: var(--focus);
-  border-radius: 4px;
+  /* Ink on light surfaces, accent on ink surfaces: visible with every palette. */
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.on-ink :focus-visible {
+  outline-color: var(--accent);
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--ink);
 }
 
 .visually-hidden {
   position: absolute !important;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
+  padding: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
@@ -102,19 +135,23 @@ ol[role='list'] {
 
 .skip-link {
   position: fixed;
+  top: 1rem;
   left: 1rem;
-  top: -4rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--accent);
-  color: var(--accent-ink);
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--base);
   font-weight: 600;
-  border-radius: 8px;
   text-decoration: none;
+  /* Hidden until focused (clip, not off-screen offset, so it never peeks out). */
+  clip-path: inset(50%);
+  opacity: 0;
 }
 
 .skip-link:focus-visible {
-  top: 1rem;
+  clip-path: none;
+  opacity: 1;
 }
 
 /* ---------- Layout ---------- */
@@ -125,194 +162,204 @@ ol[role='list'] {
   padding-inline: var(--gutter);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: var(--gap);
-}
-
 .section {
   padding-block: var(--section);
 }
 
-.rule {
-  border-top: 1px solid var(--line);
-}
-
-/* ---------- Type roles ---------- */
 .label {
-  font-family: var(--sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: 0.02em;
+  color: var(--ink-70);
 }
 
-:lang(hi) .label {
-  letter-spacing: 0.01em;
-  font-size: 0.9rem;
+.label::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-.num {
-  font-family: var(--mono);
-  font-size: var(--fs-small);
-  color: var(--faint);
-  font-variant-numeric: tabular-nums;
+.section-head {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-.display {
-  font-family: var(--serif);
-  font-size: var(--fs-display);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  font-weight: 400;
-}
-
-.h2 {
-  font-family: var(--serif);
+.section-head h2 {
   font-size: var(--fs-h2);
-  line-height: 1;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
 }
 
-:lang(hi) .display,
-:lang(hi) .h2 {
-  letter-spacing: 0;
-  line-height: 1.15;
-}
-
-.h3 {
-  font-size: var(--fs-h3);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 500;
-}
-
-.lede {
-  font-size: var(--fs-lede);
+.lead {
+  font-size: var(--fs-lead);
   line-height: 1.5;
-  color: var(--muted);
-  max-width: 36ch;
-}
-
-.accent {
-  font-style: italic;
-  color: var(--accent);
-}
-
-:lang(hi) .accent {
-  font-style: normal;
-}
-
-/* ---------- Section header: label left, title right ---------- */
-.sec-head {
-  row-gap: 1rem;
-  align-items: baseline;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  margin-bottom: clamp(3rem, 6vw, 5rem);
-}
-
-.sec-head__label {
-  grid-column: 1 / span 3;
-}
-
-.sec-head__title {
-  grid-column: 4 / -1;
-  max-width: 18ch;
-}
-
-.sec-head__side {
-  grid-column: 4 / -1;
-}
-
-@media (max-width: 760px) {
-  .sec-head__label,
-  .sec-head__title,
-  .sec-head__side {
-    grid-column: 1 / -1;
-  }
+  color: var(--ink-70);
+  max-width: 38ch;
 }
 
 /* ---------- Buttons ---------- */
 .btn {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 3rem;
-  padding: 0.75rem 1.35rem;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.5rem;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  font-weight: 500;
-  font-size: 0.95rem;
+  border: 1.5px solid currentColor;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 1rem;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
+    transform var(--fast) var(--ease),
+    box-shadow var(--mid) var(--ease),
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
 }
 
 .btn:hover {
-  border-color: var(--text);
+  transform: translateY(-2px);
 }
 
-.btn--primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.btn--primary:hover {
-  background: var(--text);
-  border-color: var(--text);
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn svg {
-  width: 1.05em;
-  height: 1.05em;
+  width: 1.15em;
+  height: 1.15em;
   flex: none;
+}
+
+.btn--primary {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--ink);
+  border-color: var(--accent);
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--base);
+  border-color: var(--ink);
+}
+
+/* On pine surfaces the primary hover flips to cream instead. */
+.on-ink .btn--primary:hover {
+  --btn-bg: var(--base);
+  --btn-fg: var(--ink);
+  border-color: var(--base);
+}
+
+.on-ink .btn:not(.btn--primary):hover {
+  --btn-bg: var(--base);
+  --btn-fg: var(--ink);
+  border-color: var(--base);
+}
+
+/* Outline buttons on cream; .on-ink above wins by specificity. */
+.btn:not(.btn--primary):hover {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--base);
+  border-color: var(--ink);
+}
+
+/* Micro-interactions: arrows travel, primary buttons glow as they lift. Transform/shadow only. */
+.btn svg[data-icon='arrow'],
+.btn svg[data-icon='external'] {
+  transition: transform var(--mid) var(--ease);
+}
+.btn:hover svg[data-icon='arrow'] {
+  transform: translateX(4px);
+}
+.btn:hover svg[data-icon='external'],
+.link-arrow:hover svg[data-icon='external'] {
+  transform: translate(2px, -2px);
+}
+.btn--primary:hover {
+  box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.on-ink .btn--primary:hover {
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Underline that draws in from the left (used for quiet text links). */
+.u-link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  transition:
+    background-size var(--mid) var(--ease),
+    color var(--fast) var(--ease);
+}
+.u-link:hover {
+  background-size: 100% 1px;
 }
 
 .link-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  font-weight: 600;
   text-decoration: none;
-  font-weight: 500;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 0.1rem;
 }
 
 .link-arrow svg {
-  width: 1rem;
-  height: 1rem;
-  transition: transform var(--dur-fast) var(--ease);
+  width: 1em;
+  height: 1em;
+  transition: transform var(--fast) var(--ease);
 }
 
-.link-arrow:hover svg,
-a:hover .link-arrow svg {
+.link-arrow:hover svg {
   transform: translateX(3px);
 }
 
-/* ---------- Reveals: visible by default; JS opts elements in ---------- */
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity var(--dur-slow) var(--ease),
-    transform var(--dur-slow) var(--ease);
+/* ---------- Pine surfaces ---------- */
+.on-ink {
+  background: var(--ink);
+  color: var(--base);
 }
 
-.js-reveal [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
+.on-ink .label,
+.on-ink .lead {
+  color: var(--base-70);
+}
+
+/* ---------- Scroll reveals: pure CSS, progressive enhancement ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      /* Finish within the first 200px of entry, whatever the element's height. */
+      animation-range: entry 0px entry 200px;
+    }
+  }
+}
+
+/* Movement only, no fade: text is always at full contrast, even mid-animation. */
+@keyframes reveal {
+  from {
+    transform: translateY(40px) scale(0.985);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
   *,
   *::before,
   *::after {

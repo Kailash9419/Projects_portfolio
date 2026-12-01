@@ -5,6 +5,68 @@ The website of **DevLabs Software Studio** (Haldwani, Uttarakhand, India). The s
 
 ---
 
+## v3 — current direction (2026-11-30)
+
+**Owner feedback on v2:** "I don't like this version at all." New requirements: superfast, easy to
+understand, **three colours only** (two major + one ~10% accent), **three pages** (Home, Work,
+Contact), latest tech and award-level polish, *instantly likable*.
+The v2 dark build is in git history (commit 81c4dbb, merged via PR #4). Sections below
+the v3 block describe v2 and are kept for history only.
+
+### Decisions
+| Area | v3 choice | Why |
+|---|---|---|
+| Colours | Semantic tokens `--base` (~60%), `--ink` (~30%), `--accent` (~10%). Default palette **Pine & Tangerine**: `#F2EEE5` / `#0F2A20` / `#FF5A1F`. Four alternatives (Navy & Lime, Plum & Saffron, Teal & Coral, Graphite & Sunflower) can be previewed with `?palette=<id>`; switch the default in `src/content/palettes.ts`. | Accent is never text on `--base`; focus rings are ink on light surfaces and accent on ink, so every palette passes WCAG AA. Regenerate the comparison sheet with `node tests/e2e/palettes.mjs`. |
+| Type | Funnel Display (headings) + Geist (text), self-hosted variable fonts | Recent, characterful, very legible. |
+| Pages | `/`, `/work/`, `/contact/` (+ 404). English only for now. | Owner asked for three pages; Hindi and project detail pages can return later. |
+| Speed | Static Astro 6; **≈1 KB JS total**; native cross-document View Transitions; Speculation Rules prerender; CSS scroll-driven reveals | Latest platform features instead of heavy animation libraries. Astro 7 needs Node ≥ 22.23 (machine has 22.16). |
+| Hero | Pine rounded card: headline "Websites that bring you **customers**." + two columns of real client phone screens drifting in opposite directions | Instantly shows real work; CSS-only animation, paused on hover, off for reduced motion. |
+| Contact | WhatsApp-first composer (needs, name, business, message → live preview bubble → WhatsApp / email). Not a `<form>`, so nothing is ever submitted to a URL. FAQ answers cost, time, fees, ownership. | Removes the friction a small-business owner feels before reaching out. |
+
+### Speed & quality message (2026-11-30, owner request)
+Home has a dark strip after "What we build": **"Super fast, even on slow internet."** It states that
+everything DevLabs builds opens in seconds, reloads instantly and keeps working on weak mobile
+signals, and that four things come first on every project: **Performance, Accessibility, Best practices, SEO**.
+Each has a Lighthouse-style ring and a plain-English line. **The rings and numbers are static** (owner
+decision 2026-12-01): a scroll-linked count-up showed misleading in-between numbers.
+The numbers are this site's real Lighthouse scores, stated as proof under the strip. The footer repeats
+them subtly on every page. If the site changes, re-measure and update `home.quality.scores`.
+
+### Design upgrades (2026-12-01): zero performance cost, Lighthouse re-run after each
+| # | Upgrade | How | Result after adding |
+|---|---|---|---|
+| 1 | Page morphs: project screenshots glide from Home to Work; header stays still | Native View Transitions (`view-transition-name`) | 99/100/100/100 |
+| 2 | Tilted services ribbon under the hero | CSS animation, decorative (`aria-hidden`) | 99/100/100/100 |
+| 3 | "How it works" progress line fills 1 → 2 → 3 on scroll | One shared CSS view timeline | 99/100/100/100 |
+| 4 | Full-width "devlabs." footer wordmark | Pure type, sized to the content width | 99–100/100/100/100 |
+| 5 | Work page depth: phones move faster than browsers | CSS scroll-driven `transform` | 99/100/100/100 |
+| 6 | Hero headline words rise in sequence | CSS, 0.6 s per word, 60 ms apart; LCP unchanged (1.8 s) | 99/100/100/100 |
+| 7 | Micro-interactions: arrows travel, primary buttons glow, footer links draw underlines | CSS transitions | 99–100/100/100/100 |
+| 8 | Paper grain on the cream background | ~400-byte inline SVG noise, no request | 99–100/100/100/100 |
+All motion is off for reduced motion; where a feature is unsupported the page simply stays still.
+
+### Page content
+- **Home:** hero (+3 stats) → What we build (3 cards) → Speed & quality strip (4 rings) → Recent work (3 live projects) → How it works (3 steps) → CTA band.
+- **Work:** all 4 projects: browser + phone shots, tagline, summary, 2 results, what we built, live link (Valley of Birds marked offline).
+- **Contact:** pine panel with direct channels + composer, then FAQ.
+
+### Measured (production build, Lighthouse 12, mobile throttling)
+| Page | Perf | A11y | Best pr. | SEO | LCP | CLS | TBT | Weight |
+|---|---|---|---|---|---|---|---|---|
+| Home | 99 | 100 | 100 | 100 | 1.8 s | 0.002 | 0 ms | 223 KiB |
+| Work | 99 | 100 | 100 | 100 | 1.7 s | 0 | 0 ms | 192 KiB |
+| Contact | 100 | 100 | 100 | 100 | 1.4 s | 0.01 | 0 ms | 57 KiB |
+
+### Still open
+1. Confirm client results (shown as "as reported by our clients").
+2. Valley of Birds is offline: redeploy or replace.
+3. Confirm the FAQ wording on fees/hosting matches how DevLabs actually bills.
+4. Hindi version and per-project pages: bring back when wanted.
+
+---
+
+# v2 (superseded — kept for history)
+
 > Everything below was added while planning and building v2, following the
 > Heavy Visual Website Bible (`../heavy-visual-web-bible`). Labels used:
 > **[Fact]** verified from files on disk · **[Decision]** chosen for v2 ·

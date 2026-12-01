@@ -1,45 +1,33 @@
 import type { ImageMetadata } from 'astro';
 
-export const LOCALES = ['en', 'hi'] as const;
-export type Locale = (typeof LOCALES)[number];
+export type ProjectStatus = 'live' | 'offline';
 
-/** A string in every supported language. */
-export type L10n = Record<Locale, string>;
-
-export type Metric = {
+export type Result = {
   value: string;
-  label: L10n;
+  label: string;
   /** false until the studio owner confirms the number with the client. */
   verified: boolean;
 };
 
-export type ProjectStatus = 'live' | 'offline';
-
 export type Project = {
-  id: string;
   slug: string;
-  order: number;
-  year: number;
-  /** Brand name — never translated. */
   name: string;
-  kind: L10n;
-  tagline: L10n;
-  summary: L10n;
-  problem: L10n;
-  build: L10n;
-  delivered: L10n[];
-  stack: string[];
-  metrics: Metric[];
+  /** Short category, e.g. "Online store". */
+  kind: string;
+  year: number;
+  /** One line a visitor understands instantly. */
+  tagline: string;
+  /** Two sentences at most: what it is and what the owner can do. */
+  summary: string;
+  /** What we delivered, as short phrases. */
+  delivered: string[];
+  results: Result[];
   liveUrl: string;
   status: ProjectStatus;
   cover: ImageMetadata;
   coverMobile: ImageMetadata;
-  /** A deeper view of the site, used on the work wall so it doesn't repeat the hero. */
-  detail: ImageMetadata;
-  detailAlt: L10n;
-  coverAlt: L10n;
-  /** true when the cover is placeholder artwork rather than a screenshot. */
-  coverIsArtwork: boolean;
-  /** Accent used for the project's page and wall caption. */
-  accent: string;
+  coverAlt: string;
+  mobileAlt: string;
+  /** Show on the home page. */
+  featured: boolean;
 };

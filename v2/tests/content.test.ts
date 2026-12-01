@@ -1,25 +1,15 @@
-import { describe, expect, it, vi } from 'vitest';
-vi.mock('../src/assets/projects/level-40-wellness-desktop.png', () => ({ default: {} }));
-import { LOCALES } from '../src/content/types';
-import { site } from '../src/content/site';
+import { describe, expect, it } from 'vitest';
+import { contactPage, home, nav } from '../src/content/site';
 
-// Walk every L10n record in site copy and make sure no locale is missing or empty.
-function walk(node: unknown, path: string, out: string[]) {
-  if (Array.isArray(node)) return node.forEach((n, i) => walk(n, `${path}[${i}]`, out));
-  if (node && typeof node === 'object') {
-    const keys = Object.keys(node);
-    if (keys.length && keys.every((k) => (LOCALES as readonly string[]).includes(k))) {
-      for (const l of LOCALES) if (!(node as Record<string, string>)[l]?.trim()) out.push(`${path}.${l}`);
-      return;
-    }
-    for (const k of keys) walk((node as Record<string, unknown>)[k], `${path}.${k}`, out);
-  }
-}
-
-describe('site copy', () => {
-  it('has every string in every locale', () => {
-    const missing: string[] = [];
-    walk(site, 'site', missing);
-    expect(missing).toEqual([]);
+describe('site structure', () => {
+  it('has exactly three pages in the nav', () => {
+    expect(nav.map((n) => n.href)).toEqual(['/', '/work/', '/contact/']);
+  });
+  it('keeps headline copy short', () => {
+    expect(home.hero.title.join(' ').split(' ').length).toBeLessThanOrEqual(8);
+    expect(contactPage.title.split(' ').length).toBeLessThanOrEqual(5);
+  });
+  it('answers every FAQ', () => {
+    for (const f of contactPage.faq) expect(f.a.length).toBeGreaterThan(20);
   });
 });
