@@ -8,13 +8,20 @@ import vobDesktop from '../assets/projects/valley-of-birds-desktop.png';
 import vobMobile from '../assets/projects/valley-of-birds-mobile.png';
 import blDesktop from '../assets/projects/bharat-laundry-desktop.png';
 import blMobile from '../assets/projects/bharat-laundry-mobile.png';
+import mpDesktop from '../assets/projects/mayank-portfolio-desktop.png';
+import mpMobile from '../assets/projects/mayank-portfolio-mobile.png';
+import rdDesktop from '../assets/projects/road-to-doomsday-desktop.png';
+import rdMobile from '../assets/projects/road-to-doomsday-mobile.png';
+import spDesktop from '../assets/projects/shubh-patrika-desktop.png';
+import spMobile from '../assets/projects/shubh-patrika-mobile.png';
 
 // Facts come from the v1 site. Results are flagged verified:false until the owner confirms them.
-export const projects: Project[] = [
+const all: Project[] = [
   {
     slug: 'mudkraft',
     name: 'Mudkraft',
     kind: 'Online store',
+    type: 'client',
     year: 2024,
     tagline: 'A pottery studio, now selling across India.',
     summary:
@@ -36,6 +43,7 @@ export const projects: Project[] = [
     slug: 'level-40-wellness',
     name: 'Level 40 Wellness',
     kind: 'Café, store & bookings',
+    type: 'client',
     year: 2024,
     tagline: 'A wellness café with its menu, shop and bookings in one place.',
     summary:
@@ -57,6 +65,7 @@ export const projects: Project[] = [
     slug: 'bharat-laundry',
     name: 'Bharat Laundry',
     kind: 'Booking app & dashboard',
+    type: 'client',
     year: 2024,
     tagline: 'Doorstep laundry, booked in 30 seconds.',
     summary:
@@ -78,6 +87,7 @@ export const projects: Project[] = [
     slug: 'valley-of-birds',
     name: 'Valley of Birds',
     kind: 'Travel site & leads',
+    type: 'client',
     year: 2023,
     tagline: 'Bird-watching treks in the Kumaon hills.',
     summary:
@@ -87,16 +97,94 @@ export const projects: Project[] = [
       { value: '+40%', label: 'lead conversion', verified: false },
       { value: '2×', label: 'bookings', verified: false },
     ],
-    liveUrl: 'https://valleyofbird.vercel.app',
-    // Checked 2026-11-27: the URL returns 404 DEPLOYMENT_NOT_FOUND.
-    status: 'offline',
+    // New domain from the owner (2026-12-01); checked live (200) the same day.
+    liveUrl: 'https://www.valleyofbird.com/',
+    status: 'live',
     cover: vobDesktop,
     coverMobile: vobMobile,
-    coverAlt: 'Illustration: layered Kumaon hills at sunset with birds in flight.',
-    mobileAlt: 'Illustration: Kumaon hills at sunset.',
+    coverAlt: 'Valley of Birds home page: “Where The Himalayas Sing” over a photo of a colourful Himalayan monal pheasant.',
+    mobileAlt: 'Valley of Birds on a phone: a Himalayan monal and the “Explore expeditions” button.',
+    featured: false,
+  },
+  {
+    slug: 'shubh-patrika',
+    name: 'Shubh Patrika',
+    kind: 'Invitation platform',
+    type: 'product',
+    tagline: 'Digital invitations guests love to open.',
+    summary:
+      'Pick a template for a wedding, birthday or griha pravesh and get your own invitation webpage with RSVP, gift funds, directions and a PDF, for a one-time ₹100.',
+    delivered: ['Invitation templates', 'Personal invite webpage', 'RSVP per event', 'Gift funds & directions', 'PDF download'],
+    results: [],
+    liveUrl: 'https://shubh-patrika-delta.vercel.app/',
+    status: 'live',
+    cover: spDesktop,
+    coverMobile: spMobile,
+    coverAlt: 'Shubh Patrika home page: “Invitations that guests love to open” with template buttons and three steps.',
+    mobileAlt: 'Shubh Patrika on a phone: the invitation headline and template buttons.',
+    featured: false,
+  },
+  {
+    slug: 'road-to-doomsday',
+    name: 'The Road to Doomsday',
+    kind: 'Interactive guide',
+    type: 'personal',
+    year: 2026,
+    tagline: 'Every Marvel thread leading into Avengers: Doomsday, in one visual guide.',
+    summary:
+      'A fan-made, evidence-labelled journey through the universes, characters and clues, with every fact marked as official, trailer, canon, supported or theory.',
+    delivered: ['Evidence-labelled timeline', 'Universe & character guides', 'Clues and theories', 'Live release countdown'],
+    results: [],
+    liveUrl: 'https://road-to-doomsday-nu.vercel.app/',
+    status: 'live',
+    cover: rdDesktop,
+    coverMobile: rdMobile,
+    coverAlt: 'The Road to Doomsday home page: a huge green “Doomsday” title, a release countdown and the film poster.',
+    mobileAlt: 'The Road to Doomsday on a phone: the Doomsday title and countdown.',
+    featured: false,
+  },
+  {
+    slug: 'mayank-portfolio',
+    name: 'Mayank Attri Portfolio',
+    kind: 'Developer portfolio',
+    type: 'personal',
+    year: 2026,
+    tagline: 'A developer portfolio you can play with.',
+    summary:
+      'Projects, experience, toolkit and contact, presented in six switchable 3D views, from stacked boxes to a server rack, floppies, a keyboard, a circuit board and windows.',
+    delivered: ['Six switchable 3D scenes', 'Projects & experience', 'Toolkit & lab', 'Keyboard navigation'],
+    results: [],
+    liveUrl: 'https://mayank-portfolio-dun.vercel.app/',
+    status: 'live',
+    cover: mpDesktop,
+    coverMobile: mpMobile,
+    coverAlt: 'Mayank Attri portfolio: a 3D stack of labelled boxes — Projects, Experience, Toolkit, The Lab and Say Hello.',
+    mobileAlt: 'Mayank Attri portfolio on a phone: the 3D box stack.',
     featured: false,
   },
 ];
 
+/**
+ * Display order everywhere (Work page, numbering, hero). Shuffled once at random on 2026-12-01
+ * at the owner's request; edit this list to reorder.
+ */
+const displayOrder = [
+  'road-to-doomsday',
+  'valley-of-birds',
+  'mudkraft',
+  'bharat-laundry',
+  'level-40-wellness',
+  'mayank-portfolio',
+  'shubh-patrika',
+];
+
+export const projects: Project[] = displayOrder.map((slug) => {
+  const p = all.find((x) => x.slug === slug);
+  if (!p) throw new Error(`Unknown project in displayOrder: ${slug}`);
+  return p;
+});
+if (projects.length !== all.length) throw new Error('displayOrder must list every project exactly once');
+
 export const liveProjects = projects.filter((p) => p.status === 'live');
+export const clientProjects = projects.filter((p) => p.type === 'client');
 export const featuredProjects = projects.filter((p) => p.featured);

@@ -29,19 +29,21 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
         </div>
 
         <div class="project__body reveal">
-          <p class="project__kind"><span class="num">0{i + 1}</span>{p.kind} · {p.year}</p>
+          <p class="project__kind"><span class="num">0{i + 1}</span><span class:list={['project__type', `project__type--${p.type}`]}>{w.types[p.type]}</span>{p.kind}{p.year ? ` · ${p.year}` : ''}</p>
           <h2 id={`${p.slug}-title`}>{p.name}</h2>
           <p class="project__tag">{p.tagline}</p>
           <p class="project__summary">{p.summary}</p>
 
-          <dl class="results">
-            {p.results.map((r) => (
-              <div>
-                <dt>{r.label}</dt>
-                <dd>{r.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {p.results.length > 0 && (
+            <dl class="results">
+              {p.results.map((r) => (
+                <div>
+                  <dt>{r.label}</dt>
+                  <dd>{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <div class="delivered">
             <h3 class="visually-hidden">{w.delivered}</h3>
@@ -165,7 +167,21 @@ const anyUnverified = projects.some((p) => p.results.some((r) => !r.verified));
     gap: 1rem;
     justify-items: start;
   }
+  .project__type {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--ink-12);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .project__type--client {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--base);
+  }
   .project__kind {
+    flex-wrap: wrap;
     display: flex;
     gap: 0.75rem;
     align-items: center;

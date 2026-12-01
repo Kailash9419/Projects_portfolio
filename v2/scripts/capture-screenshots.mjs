@@ -9,7 +9,10 @@ import { resolve } from 'node:path';
 const projects = {
   'level-40-wellness': 'https://level40wellness.com',
   mudkraft: 'https://mudkraft.com',
-  'valley-of-birds': 'https://valleyofbird.vercel.app',
+  'valley-of-birds': 'https://www.valleyofbird.com/',
+  'mayank-portfolio': 'https://mayank-portfolio-dun.vercel.app/',
+  'road-to-doomsday': 'https://road-to-doomsday-nu.vercel.app/',
+  'shubh-patrika': 'https://shubh-patrika-delta.vercel.app/',
   'bharat-laundry': 'https://bharat-laundary.vercel.app',
 };
 const chrome = [

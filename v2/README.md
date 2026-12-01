@@ -1,6 +1,6 @@
 # DevLabs site (v3)
 
-Static three-page site for DevLabs Software Studio: **Home, Work, Contact**.
+Static site for DevLabs Software Studio: **Home, Services, Work, Contact** (+ Privacy, 404).
 Brief and decisions: [`V2_BRIEF.md`](V2_BRIEF.md) (v3 section at the top). The previous dark version is in git history (commit 81c4dbb).
 
 ## Commands
@@ -22,11 +22,11 @@ Node ≥ 22.12 (Astro 6). Upgrading Node to ≥ 22.23 allows Astro 7.
 ## Structure
 ```text
 src/
-  content/    site.ts (all copy) · projects.ts (data) · palettes.ts (colour options + active one) · types.ts
+  content/    site.ts (all copy) · services.ts (Services page) · projects.ts (data) · palettes.ts (colour options + active one) · types.ts
   lib/        whatsapp.ts (pure link + message helpers)
   scripts/    composer.ts (the only client JS)
-  components/ Layout · Header · Footer · Ribbon · Scores · Img · Browser · Phone · Icon
-  pages/      index · work · contact · 404
+  components/ Layout · Header · Footer · Logo · Ribbon · Scores · Img · Browser · Phone · Icon · mocks/ (Chat, Admin, Updates illustrations)
+  pages/      index · services · work · contact · privacy · 404
   styles/     tokens.css (3 colours, type, space) · global.css
 ```
 

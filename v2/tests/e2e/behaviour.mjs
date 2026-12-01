@@ -10,8 +10,8 @@ ok((await p.locator('h1').count()) === 1, 'home has one h1');
 ok((await p.locator('.nav__link[aria-current="page"]').textContent()) === 'Home', 'home nav item marked current');
 await p.click('.nav__link:has-text("Work")');
 await p.waitForURL('**/work/');
-ok((await p.locator('article.project').count()) === 4, 'work page lists 4 projects');
-ok((await p.locator('a.link-arrow[href^="https://"]').count()) === 3, '3 live-site links (offline project has none)');
+ok((await p.locator('article.project').count()) === 7, 'work page lists all 7 projects');
+ok((await p.locator('a.link-arrow[href^="https://"]').count()) === 7, 'all 7 projects link to their live site');
 await p.click('.nav__link:has-text("Contact")');
 await p.waitForURL('**/contact/');
 
@@ -34,6 +34,23 @@ const skipVisible = await p.evaluate(() => getComputedStyle(document.activeEleme
 ok(skipVisible, 'skip link visible when focused');
 await p.click('summary:has-text("How long")');
 ok(await p.locator('details:has(summary:has-text("How long"))').evaluate((d) => d.open), 'FAQ opens');
+
+// Services page reachable from the nav, with all six sections.
+await p.goto(base + '/');
+await p.click('.nav__link:has-text("Services")');
+await p.waitForURL('**/services/');
+ok((await p.locator('section.svc').count()) === 6, 'services page has 6 service sections');
+
+// Every footer link resolves (page 200 + target section exists).
+const links = await p.$$eval('footer a[href^="/"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
+let broken = [];
+for (const href of links) {
+  const [path, hash] = href.split('#');
+  const res = await p.goto(base + path);
+  if (res.status() !== 200) broken.push(href);
+  else if (hash && !(await p.locator('#' + hash).count())) broken.push(href);
+}
+ok(broken.length === 0, `all ${links.length} footer links resolve${broken.length ? ' — broken: ' + broken.join(', ') : ''}`);
 
 const r = await p.goto(base + '/nope/');
 ok(r.status() === 404 && (await p.textContent('h1')).includes('wandered'), '404 page served');

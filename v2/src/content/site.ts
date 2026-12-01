@@ -6,13 +6,91 @@ export const contact = {
   email: 'devbrostudio12@gmail.com',
   instagram: 'https://instagram.com/devlabs.studio',
   city: 'Haldwani, Uttarakhand',
+  address: 'Haldwani, Nainital, Uttarakhand, India',
 };
 
 export const nav = [
   { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services' },
   { href: '/work/', label: 'Work' },
   { href: '/contact/', label: 'Contact' },
 ];
+
+/** Footer content. Every link points at a real page or section on this site. */
+export const footer = {
+  about: 'Independent software studio building websites, online stores and owner-run digital products for small businesses.',
+  groups: [
+    {
+      title: 'Services',
+      links: [
+        { href: '/services/', label: 'All services' },
+        { href: '/services/#websites', label: 'Website design' },
+        { href: '/services/#stores', label: 'Online stores' },
+        { href: '/services/#bookings', label: 'Booking systems' },
+        { href: '/services/#updates', label: 'Content updates' },
+      ],
+    },
+    {
+      title: 'Studio',
+      links: [
+        { href: '/work/', label: 'Our work' },
+        { href: '/#how-it-works', label: 'How it works' },
+        { href: '/contact/#faq', label: 'FAQ' },
+        { href: '/contact/', label: 'Request a quote' },
+        { href: '/privacy/', label: 'Privacy Policy' },
+      ],
+    },
+  ],
+  contactTitle: 'Get in touch',
+  location: 'Haldwani, Nainital, Uttarakhand, India',
+  reach: 'Working with clients across India and worldwide.',
+  copyright: 'DevLabs Software Studio',
+};
+
+export const privacyPage = {
+  meta: {
+    title: 'Privacy Policy — DevLabs',
+    description: 'How DevLabs Software Studio collects, uses and protects your information.',
+  },
+  label: 'Legal',
+  title: 'Privacy Policy',
+  updated: 'Effective November 2026 · DevLabs Software Studio',
+  // Text supplied by the owner (2026-12-01), published as written.
+  // NOTE: parts describe features this site does not have (cookie settings + consent cookies,
+  // footer newsletter, a quote form that collects email/budget/brief, a Data Deletion page).
+  // Review with the owner before launch; "Cookie settings" and "Data Deletion page" are plain text, not links.
+  sections: [
+    {
+      n: 1,
+      h: 'What we collect',
+      p: 'When you submit a project quote request or contact us, we collect your name or business name, email address, selected service, budget range, and project brief.',
+      sub: {
+        h: 'Remembering your cookie choice',
+        p: 'Optional analytics and advertising cookies stay off by default until you explicitly accept them in Cookie settings. We store your preference in cookies (devlabs_consent, devlabs_analytics, devlabs_ads).',
+      },
+    },
+    {
+      n: 2,
+      h: 'How we use it',
+      p: 'We use your enquiry details strictly to prepare a project scope, reply to your message, and communicate about your potential or active project. We never sell or rent contact information.',
+    },
+    {
+      n: 3,
+      h: 'Newsletter',
+      p: 'If you subscribe to the studio newsletter in the footer, your email address is used solely to send occasional dispatches on launched work and availability. You can unsubscribe or request removal at any time.',
+    },
+    {
+      n: 4,
+      h: 'Your rights & retention',
+      p: 'You may request access, correction, or deletion of your personal data at any time by emailing devbrostudio12@gmail.com or visiting our Data Deletion page.',
+    },
+    {
+      n: 5,
+      h: 'Contact',
+      p: 'DevLabs Software Studio · Haldwani, Nainital, Uttarakhand, India · devbrostudio12@gmail.com',
+    },
+  ] as { n: number; h: string; p: string; sub?: { h: string; p: string } }[],
+};
 
 export const defaultMessage = "Hi DevLabs! I'd like to talk about a project.";
 
@@ -96,11 +174,12 @@ export const home = {
 export const workPage = {
   meta: {
     title: 'Work — DevLabs',
-    description: 'Online stores, booking apps and dashboards DevLabs has built for real businesses in India.',
+    description: 'Online stores, booking apps, dashboards and products DevLabs has built: client sites, our own products and personal projects, all live.',
   },
   label: 'Our work',
-  title: 'Businesses we’ve put online.',
-  sub: 'Every project is owner-run: no developer needed for day-to-day changes.',
+  title: 'Work we’re proud of.',
+  sub: 'Client sites, our own products and personal experiments, all live today. Client sites are owner-run: no developer needed for day-to-day changes.',
+  types: { client: 'Client', product: 'Own product', personal: 'Personal' } as const,
   visit: 'Visit live site',
   offline: 'Site currently offline — illustration shown',
   delivered: 'What we built',

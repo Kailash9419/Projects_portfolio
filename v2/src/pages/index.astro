@@ -5,15 +5,16 @@ import Phone from '../components/Phone.astro';
 import Browser from '../components/Browser.astro';
 import Scores from '../components/Scores.astro';
 import Ribbon from '../components/Ribbon.astro';
-import { projects, featuredProjects } from '../content/projects';
+import { clientProjects, featuredProjects } from '../content/projects';
 import { contact, defaultMessage, home } from '../content/site';
 import { whatsappLink } from '../lib/whatsapp';
 
 const { hero, services, work, steps, cta } = home;
 const wa = whatsappLink(contact.phoneE164, defaultMessage);
 // Two phone columns that scroll in opposite directions. Each list is doubled for a seamless loop.
-const colA = [projects[0]!, projects[1]!, projects[2]!, projects[3]!];
-const colB = [projects[2]!, projects[3]!, projects[0]!, projects[1]!];
+// Hero phones show client sites only: for a shop owner, real businesses are the proof.
+const colA = clientProjects.slice(0, 4);
+const colB = [...clientProjects.slice(2, 4), ...clientProjects.slice(0, 2)];
 const [lead, ...rest] = featuredProjects;
 // Hero headline words, animated one after another (the last word carries the highlight).
 const heroWords = [...hero.title[0].split(' '), 'you'];
@@ -122,7 +123,7 @@ const heroWords = [...hero.title[0].split(' '), 'you'];
   </section>
 
   <!-- ============ STEPS ============ -->
-  <section class="section section--tight-top" aria-labelledby="steps-title">
+  <section id="how-it-works" class="section section--tight-top" aria-labelledby="steps-title">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="label">{steps.label}</p>
